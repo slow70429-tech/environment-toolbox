@@ -2,215 +2,384 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
-  <title>環境監測工具箱</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>EMS 環境監測工具箱</title>
   <style>
-    :root {
-      --bg: #eef7f6;
-      --panel: rgba(255,255,255,.94);
-      --text: #16302d;
-      --muted: #627471;
-      --primary: #0f766e;
-      --primary-dark: #0a5b55;
-      --border: #d6e5e2;
-      --shadow: 0 10px 28px rgba(19, 71, 65, .11);
+    :root{
+      --bg:#f3f6fb;
+      --panel:#ffffff;
+      --panel-2:#eef3f8;
+      --text:#102033;
+      --muted:#64748b;
+      --line:#dbe4ee;
+      --accent:#0f766e;
+      --accent-2:#14b8a6;
+      --shadow:0 12px 35px rgba(15,23,42,.10);
+      --danger:#dc2626;
+      --warning:#d97706;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
-                   "Microsoft JhengHei", sans-serif;
-      color: var(--text);
+    body.dark{
+      --bg:#08111f;
+      --panel:#111c2d;
+      --panel-2:#172438;
+      --text:#eef6ff;
+      --muted:#9fb0c5;
+      --line:#28384c;
+      --accent:#2dd4bf;
+      --accent-2:#5eead4;
+      --shadow:0 12px 35px rgba(0,0,0,.35);
+      --danger:#f87171;
+      --warning:#fbbf24;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Microsoft JhengHei","PingFang TC",system-ui,-apple-system,sans-serif;
       background:
-        radial-gradient(circle at top left, #d4f3ef 0, transparent 36%),
-        linear-gradient(160deg, #f8fcfb 0%, var(--bg) 100%);
+        radial-gradient(circle at 10% 0%, rgba(20,184,166,.10), transparent 24%),
+        radial-gradient(circle at 100% 10%, rgba(59,130,246,.08), transparent 22%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
     }
-
-    .wrap {
-      width: min(100%, 980px);
-      margin: 0 auto;
-      padding: max(22px, env(safe-area-inset-top)) 16px
-               max(34px, env(safe-area-inset-bottom));
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1320px;margin:0 auto;padding:22px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      background:rgba(255,255,255,.72);backdrop-filter:blur(16px);
+      border:1px solid var(--line);border-radius:24px;padding:18px 20px;
+      box-shadow:var(--shadow);position:sticky;top:12px;z-index:20;
     }
-
-    header {
-      padding: 14px 4px 22px;
-      text-align: center;
+    body.dark .topbar{background:rgba(17,28,45,.78)}
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .logo{
+      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;
+      color:white;font-size:28px;background:linear-gradient(135deg,#0f766e,#22c55e);
+      box-shadow:0 10px 24px rgba(15,118,110,.3);
     }
-
-    .logo {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 12px;
-      border-radius: 24px;
-      display: grid;
-      place-items: center;
-      font-size: 39px;
-      background: linear-gradient(145deg, #15998e, #0f766e);
-      box-shadow: 0 12px 25px rgba(15, 118, 110, .25);
+    .brand h1{margin:0;font-size:clamp(20px,3vw,31px);letter-spacing:.5px}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      border:1px solid var(--line);background:var(--panel);color:var(--text);
+      border-radius:14px;padding:10px 14px;font-weight:700;
+      transition:.18s ease;box-shadow:0 4px 12px rgba(15,23,42,.05)
     }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(28px, 7vw, 42px);
-      letter-spacing: .04em;
+    .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+    .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    body.dark .btn.primary{color:#062a28}
+    .hero{
+      margin:22px 0;display:grid;grid-template-columns:1.4fr .6fr;gap:18px;
     }
-
-    .subtitle {
-      margin: 10px auto 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
+    .hero-main,.stats{
+      background:var(--panel);border:1px solid var(--line);border-radius:24px;
+      box-shadow:var(--shadow);padding:24px;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+    .hero-main h2{margin:0 0 8px;font-size:clamp(24px,4vw,38px)}
+    .hero-main p{margin:0;color:var(--muted);line-height:1.7}
+    .search-wrap{margin-top:20px;position:relative}
+    .search{
+      width:100%;border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+      border-radius:16px;padding:15px 18px 15px 46px;outline:none;font-size:16px;
     }
-
-    .card {
-      min-height: 158px;
-      padding: 19px 17px 16px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-      -webkit-tap-highlight-color: transparent;
+    .search:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(20,184,166,.12)}
+    .search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--muted)}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .stat{background:var(--panel-2);border-radius:18px;padding:18px;border:1px solid var(--line)}
+    .stat strong{display:block;font-size:28px}
+    .stat span{font-size:13px;color:var(--muted)}
+    .section{margin:28px 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+    .section-title{display:flex;align-items:center;gap:10px;margin:0;font-size:22px}
+    .section-title small{color:var(--muted);font-size:13px;font-weight:500}
+    .grid{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px
     }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #9bc9c3;
-      box-shadow: 0 14px 32px rgba(19, 71, 65, .16);
+    .card{
+      position:relative;background:var(--panel);border:1px solid var(--line);
+      border-radius:22px;padding:18px;min-height:178px;box-shadow:var(--shadow);
+      transition:.2s ease;display:flex;flex-direction:column;overflow:hidden;
     }
-
-    .card:active { transform: scale(.985); }
-
-    .icon {
-      font-size: 31px;
-      line-height: 1;
-      margin-bottom: 13px;
+    .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .card::after{
+      content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+      right:-50px;bottom:-55px;background:rgba(20,184,166,.08)
     }
-
-    .title {
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.25;
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .icon{
+      width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+      font-size:25px;background:var(--panel-2);border:1px solid var(--line)
     }
-
-    .desc {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-      flex: 1;
+    .favorite{
+      border:0;background:transparent;font-size:24px;color:#94a3b8;padding:3px;
+      position:relative;z-index:2
     }
-
-    .open {
-      margin-top: 13px;
-      color: var(--primary);
-      font-size: 14px;
-      font-weight: 800;
+    .favorite.active{color:#f59e0b}
+    .card h3{margin:15px 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+    .open-link{
+      margin-top:15px;text-decoration:none;color:var(--accent);font-weight:800;
+      position:relative;z-index:2
     }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-      padding: 25px 8px 0;
+    .empty{
+      text-align:center;padding:34px;color:var(--muted);background:var(--panel);
+      border:1px dashed var(--line);border-radius:20px
     }
-
-    @media (max-width: 620px) {
-      .grid { grid-template-columns: 1fr; }
-      .card {
-        min-height: 128px;
-        padding: 17px;
-      }
-      .icon { margin-bottom: 10px; }
+    .footer{text-align:center;color:var(--muted);padding:22px 0 40px;font-size:13px}
+    .overlay{
+      position:fixed;inset:0;background:rgba(2,6,23,.58);display:none;align-items:center;
+      justify-content:center;padding:18px;z-index:50
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--panel);
+      border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 70px rgba(0,0,0,.35)
+    }
+    .modal-head{
+      position:sticky;top:0;background:var(--panel);padding:18px 20px;
+      border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+      align-items:center;z-index:2
+    }
+    .modal-head h2{margin:0}
+    .close{border:0;background:transparent;color:var(--text);font-size:26px}
+    .modal-body{padding:18px 20px}
+    .manage-row{
+      display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+      padding:14px 0;border-bottom:1px solid var(--line)
+    }
+    .manage-row:last-child{border-bottom:0}
+    .manage-row strong{display:block}
+    .manage-row small{display:block;color:var(--muted);margin-top:4px}
+    .switch{position:relative;width:50px;height:28px}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{
+      position:absolute;inset:0;background:#94a3b8;border-radius:999px;transition:.2s
+    }
+    .slider:before{
+      content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;
+      border-radius:50%;background:#fff;transition:.2s
+    }
+    .switch input:checked + .slider{background:var(--accent)}
+    .switch input:checked + .slider:before{transform:translateX(22px)}
+    .modal-foot{
+      display:flex;gap:10px;justify-content:flex-end;padding:16px 20px;
+      border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--panel)
+    }
+    .note{
+      background:var(--panel-2);border:1px solid var(--line);border-radius:16px;
+      padding:13px 15px;color:var(--muted);line-height:1.6;margin-bottom:12px
+    }
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){
+      .app{padding:12px}
+      .topbar{position:static;align-items:flex-start;border-radius:20px}
+      .brand p{display:none}
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:repeat(3,1fr)}
+      .stat{padding:14px}
+      .stat strong{font-size:22px}
+      .btn .label{display:none}
+    }
+    @media(max-width:520px){
+      .topbar{padding:14px}
+      .logo{width:46px;height:46px}
+      .actions{gap:7px}
+      .btn{padding:9px 11px}
+      .hero-main,.stats{padding:18px}
+      .grid{grid-template-columns:1fr}
+      .card{min-height:160px}
+      .stats{grid-template-columns:1fr 1fr}
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="logo" aria-hidden="true">🌏</div>
-      <h1>環境監測工具箱</h1>
-      <p class="subtitle">地下水、河川、空氣、噪音與現場調查工具<br>點選下方項目即可開啟助手</p>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🌿</div>
+        <div>
+          <h1>EMS 環境監測工具箱</h1>
+          <p>所有工作助手整合入口｜可搜尋、收藏、隱藏</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="themeBtn" title="切換深色模式">🌙 <span class="label">深色</span></button>
+        <button class="btn primary" id="manageBtn">⚙️ <span class="label">管理助手</span></button>
+      </div>
     </header>
 
-    <section class="grid" aria-label="環境監測助手">
-      <a class="card" href="https://slow70429-tech.github.io/groundwater-sampling/" target="_blank" rel="noopener">
-        <div class="icon">💧</div>
-        <div class="title">地下水採樣助手</div>
-        <div class="desc">井水體積、洗井量、洩降與建議採樣深度。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/GroundMap-Pro/" target="_blank" rel="noopener">
-        <div class="icon">🗺️</div>
-        <div class="title">地下水地圖 Pro</div>
-        <div class="desc">採樣位置、地圖與地下水現場資料管理。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/groundwater-survey-/" target="_blank" rel="noopener">
-        <div class="icon">📋</div>
-        <div class="title">地下水調查助手</div>
-        <div class="desc">地下水現場調查與資料記錄工具。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/gw-lowflow-assistant/" target="_blank" rel="noopener">
-        <div class="icon">🚰</div>
-        <div class="title">低流量採樣助手</div>
-        <div class="desc">低流量洗井與採樣作業輔助。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/river-sampling/" target="_blank" rel="noopener">
-        <div class="icon">🌊</div>
-        <div class="title">河川採樣助手</div>
-        <div class="desc">河寬、水深與採樣位置、深度計算。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/noise-vibration/" target="_blank" rel="noopener">
-        <div class="icon">🔊</div>
-        <div class="title">噪音與振動助手</div>
-        <div class="desc">噪音、振動與風速數據處理。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/PM10-Assistant-Pro/" target="_blank" rel="noopener">
-        <div class="icon">🌬️</div>
-        <div class="title">PM10 24小時助手</div>
-        <div class="desc">24 小時空氣採樣資料與計算工具。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
-
-      <a class="card" href="https://slow70429-tech.github.io/PM10-Assistant-1HR/" target="_blank" rel="noopener">
-        <div class="icon">⏱️</div>
-        <div class="title">PM10 1小時助手</div>
-        <div class="desc">1 小時 PM10 採樣與現場資料計算。</div>
-        <div class="open">開啟助手 →</div>
-      </a>
+    <section class="hero">
+      <div class="hero-main">
+        <h2>今天要使用哪一個助手？</h2>
+        <p>從這個首頁直接進入各個環境監測工具。隱藏只會影響這個首頁，不會刪除 GitHub 專案。</p>
+        <div class="search-wrap">
+          <span class="search-icon">🔎</span>
+          <input id="searchInput" class="search" type="search" placeholder="搜尋：地下水、PM10、噪音、儀器……" />
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="visibleCount">0</strong><span>顯示中的助手</span></div>
+        <div class="stat"><strong id="favoriteCount">0</strong><span>我的收藏</span></div>
+        <div class="stat"><strong id="categoryCount">0</strong><span>工具分類</span></div>
+      </div>
     </section>
 
-    <footer>
-      建議加入手機主畫面，之後只要開啟這一個工具箱。<br>
-      Environment Monitoring Toolbox
+    <main id="content"></main>
+
+    <footer class="footer">
+      EMS 環境監測工具箱｜設定會儲存在目前瀏覽器
     </footer>
-  </main>
+  </div>
+
+  <div class="overlay" id="manageOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>管理助手顯示</h2>
+        <button class="close" id="closeManage">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="note">
+          關閉開關後，該助手只會從整合首頁隱藏；原本的 GitHub Repository 與網址不會被刪除。
+        </div>
+        <div id="manageList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="showAllBtn">全部顯示</button>
+        <button class="btn" id="resetBtn">恢復預設</button>
+        <button class="btn primary" id="doneBtn">完成</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const apps = [
+  {id:"groundwater-sampling", name:"地下水採樣助手", category:"水質與地下水", icon:"💧", desc:"地下水井資訊、洗井與建議採樣深度計算。", url:"https://slow70429-tech.github.io/groundwater-sampling/"},
+  {id:"gw-lowflow-assistant", name:"地下水微洗井助手", category:"水質與地下水", icon:"🚰", desc:"微洗井穩定判定與現場監測紀錄。", url:"https://slow70429-tech.github.io/gw-lowflow-assistant/"},
+  {id:"river-sampling", name:"河川採樣助手", category:"水質與地下水", icon:"🌊", desc:"河寬、水深與採樣位置快速計算。", url:"https://slow70429-tech.github.io/river-sampling/"},
+  {id:"groundwater-survey", name:"地下水調查助手", category:"水質與地下水", icon:"🗺️", desc:"地下水調查與現場資訊整理。", url:"https://slow70429-tech.github.io/groundwater-survey-/"},
+  {id:"groundmap-pro", name:"GroundMap Pro", category:"水質與地下水", icon:"🌍", desc:"地下水圖資與調查專業版工具。", url:"https://slow70429-tech.github.io/GroundMap-Pro/"},
+  {id:"pm10-1hr", name:"PM10 一小時助手", category:"空氣監測", icon:"🌬️", desc:"PM10 一小時採樣與資料整理。", url:"https://slow70429-tech.github.io/PM10-Assistant-1HR/"},
+  {id:"pm10-pro", name:"PM10 24小時助手 Pro", category:"空氣監測", icon:"🌫️", desc:"PM10 24 小時採樣資料與統計。", url:"https://slow70429-tech.github.io/PM10-Assistant-Pro/"},
+  {id:"noise-vibration", name:"噪音振動助手", category:"噪音與振動", icon:"🔊", desc:"噪音與振動數據產生、判定與現場使用。", url:"https://slow70429-tech.github.io/noise-vibration/"},
+  {id:"noise-hourly-generator", name:"噪音24小時資料產生器", category:"噪音與振動", icon:"📈", desc:"快速產生噪音每小時與長時間監測資料。", url:"https://slow70429-tech.github.io/noise-hourly-generator/"},
+  {id:"ems-manager", name:"EMS 儀器管理系統", category:"儀器與工作管理", icon:"🧰", desc:"儀器狀態、校正、送修、外借與使用管理。", url:"https://slow70429-tech.github.io/EMS-Manager/"},
+  {id:"ems-dashboard", name:"EMS Dashboard（舊測試）", category:"儀器與工作管理", icon:"📊", desc:"舊版測試儀表板，可在管理模式隱藏。", url:"https://slow70429-tech.github.io/EMS-Dashboard/", defaultHidden:true},
+  {id:"work-schedule", name:"工作排程助手", category:"儀器與工作管理", icon:"📅", desc:"工作與專案排程整理。", url:"https://slow70429-tech.github.io/work-schedule-assistant/"},
+];
+
+const defaults = {};
+apps.forEach(a => defaults[a.id] = !a.defaultHidden);
+
+let visibility = JSON.parse(localStorage.getItem("ems_visibility") || "null") || {...defaults};
+let favorites = JSON.parse(localStorage.getItem("ems_favorites") || "[]");
+let dark = localStorage.getItem("ems_dark") === "1";
+let query = "";
+
+const content = document.getElementById("content");
+const manageOverlay = document.getElementById("manageOverlay");
+const searchInput = document.getElementById("searchInput");
+const themeBtn = document.getElementById("themeBtn");
+
+function save(){
+  localStorage.setItem("ems_visibility", JSON.stringify(visibility));
+  localStorage.setItem("ems_favorites", JSON.stringify(favorites));
+}
+function applyTheme(){
+  document.body.classList.toggle("dark", dark);
+  themeBtn.innerHTML = dark ? '☀️ <span class="label">淺色</span>' : '🌙 <span class="label">深色</span>';
+  localStorage.setItem("ems_dark", dark ? "1":"0");
+}
+function cardHtml(app){
+  const fav = favorites.includes(app.id);
+  return `
+    <article class="card">
+      <div class="card-top">
+        <div class="icon">${app.icon}</div>
+        <button class="favorite ${fav ? "active":""}" data-fav="${app.id}" title="收藏">${fav ? "★":"☆"}</button>
+      </div>
+      <h3>${app.name}</h3>
+      <p>${app.desc}</p>
+      <a class="open-link" href="${app.url}" target="_blank" rel="noopener">開啟助手 →</a>
+    </article>`;
+}
+function render(){
+  const visibleApps = apps.filter(a => visibility[a.id] !== false);
+  const filtered = visibleApps.filter(a => {
+    const text = `${a.name} ${a.category} ${a.desc}`.toLowerCase();
+    return text.includes(query.toLowerCase().trim());
+  });
+  const favApps = filtered.filter(a => favorites.includes(a.id));
+  const categories = [...new Set(filtered.map(a=>a.category))];
+
+  document.getElementById("visibleCount").textContent = visibleApps.length;
+  document.getElementById("favoriteCount").textContent = favorites.filter(id=>visibility[id]!==false).length;
+  document.getElementById("categoryCount").textContent = [...new Set(visibleApps.map(a=>a.category))].length;
+
+  let html = "";
+  if(favApps.length){
+    html += `<section class="section"><div class="section-head"><h2 class="section-title">⭐ 我的收藏 <small>${favApps.length} 個</small></h2></div><div class="grid">${favApps.map(cardHtml).join("")}</div></section>`;
+  }
+  categories.forEach(cat=>{
+    const group = filtered.filter(a=>a.category===cat);
+    if(!group.length) return;
+    const icon = {"水質與地下水":"💧","空氣監測":"🌬️","噪音與振動":"🔊","儀器與工作管理":"🧰"}[cat] || "📁";
+    html += `<section class="section"><div class="section-head"><h2 class="section-title">${icon} ${cat} <small>${group.length} 個</small></h2></div><div class="grid">${group.map(cardHtml).join("")}</div></section>`;
+  });
+  if(!filtered.length){
+    html = `<div class="empty">找不到符合「${query.replace(/[<>]/g,"")}」的助手。</div>`;
+  }
+  content.innerHTML = html;
+
+  document.querySelectorAll("[data-fav]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.fav;
+      favorites = favorites.includes(id) ? favorites.filter(x=>x!==id) : [...favorites,id];
+      save(); render();
+    });
+  });
+}
+function renderManage(){
+  const list = document.getElementById("manageList");
+  list.innerHTML = apps.map(app=>`
+    <div class="manage-row">
+      <div>
+        <strong>${app.icon} ${app.name}</strong>
+        <small>${app.category}</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" data-toggle="${app.id}" ${visibility[app.id]!==false ? "checked":""}>
+        <span class="slider"></span>
+      </label>
+    </div>`).join("");
+  list.querySelectorAll("[data-toggle]").forEach(input=>{
+    input.addEventListener("change", ()=>{
+      visibility[input.dataset.toggle] = input.checked;
+      save(); render();
+    });
+  });
+}
+
+document.getElementById("manageBtn").addEventListener("click", ()=>{
+  renderManage(); manageOverlay.classList.add("show");
+});
+document.getElementById("closeManage").addEventListener("click", ()=>manageOverlay.classList.remove("show"));
+document.getElementById("doneBtn").addEventListener("click", ()=>manageOverlay.classList.remove("show"));
+manageOverlay.addEventListener("click", e=>{ if(e.target===manageOverlay) manageOverlay.classList.remove("show"); });
+document.getElementById("showAllBtn").addEventListener("click", ()=>{
+  apps.forEach(a=>visibility[a.id]=true); save(); renderManage(); render();
+});
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  visibility = {...defaults}; favorites = []; save(); renderManage(); render();
+});
+themeBtn.addEventListener("click", ()=>{dark=!dark;applyTheme();});
+searchInput.addEventListener("input", e=>{query=e.target.value;render();});
+
+applyTheme();
+render();
+</script>
 </body>
 </html>
