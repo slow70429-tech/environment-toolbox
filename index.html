@@ -3,91 +3,217 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1220">
-  <title>Environment Toolbox v2.0.1</title>
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Environment Toolbox v3.0.0</title>
   <style>
     :root{
-      --bg:#0b1220;--panel:#111827;--card:#172033;--card2:#1e293b;
-      --text:#f8fafc;--muted:#94a3b8;--line:#2b3a52;--accent:#38bdf8;
+      --bg:#f5f7fa;
+      --surface:#ffffff;
+      --surface-2:#f8fafc;
+      --text:#172033;
+      --muted:#667085;
+      --line:#dfe5ec;
+      --accent:#1976d2;
+      --accent-soft:#eaf3ff;
+      --shadow:0 5px 20px rgba(26,39,58,.07);
+      --danger:#b42318;
+      --success:#107c41;
+      --warning:#9a6700;
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{
-      margin:0;min-height:100vh;color:var(--text);
-      background:linear-gradient(180deg,#08111f 0%,#0b1220 100%);
+      margin:0;
+      min-height:100vh;
+      background:var(--bg);
+      color:var(--text);
       font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif;
     }
-    .wrap{max-width:1180px;margin:auto;padding:18px 14px 46px}
+    .wrap{max-width:1180px;margin:auto;padding:22px 16px 52px}
     .top{
-      display:flex;justify-content:space-between;align-items:center;gap:12px;
-      flex-wrap:wrap;margin-bottom:14px
+      display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+      flex-wrap:wrap;margin-bottom:18px
     }
-    h1{font-size:clamp(24px,4vw,36px);margin:0}
-    .sub{color:var(--muted);font-size:14px;margin-top:5px}
-    .buttons{display:flex;gap:8px;flex-wrap:wrap}
+    h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+    .sub{margin-top:6px;color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
     button,input{font:inherit}
     button{
-      border:1px solid var(--line);background:var(--panel);color:var(--text);
-      border-radius:12px;padding:10px 13px;cursor:pointer
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 14px;
+      cursor:pointer;
+      box-shadow:0 1px 2px rgba(16,24,40,.03);
     }
-    button:hover{border-color:#526987}
-    .search{margin-bottom:14px}
+    button:hover{border-color:#bcc7d5;background:#fbfdff}
+    button.primary{background:var(--accent);border-color:var(--accent);color:white}
+    .search{
+      display:flex;gap:8px;margin-bottom:16px
+    }
     .search input{
-      width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);
-      border-radius:14px;padding:13px 14px;outline:none
+      width:100%;
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--text);
+      border-radius:14px;
+      padding:13px 14px;
+      outline:none;
+      box-shadow:0 1px 2px rgba(16,24,40,.03)
     }
-    .search input:focus{border-color:var(--accent)}
+    .search input:focus{border-color:#8bbcf0;box-shadow:0 0 0 3px #e8f2ff}
     .tip{
-      border:1px solid var(--line);background:#0f1b2d;color:#cbd5e1;
-      border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:18px
+      border:1px solid #d8e8fb;
+      background:#f7fbff;
+      color:#3f5f7f;
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:14px;
+      margin-bottom:18px;
     }
-    .manage{
-      display:none;border:1px solid var(--line);background:#0f172a;
-      border-radius:16px;padding:14px;margin-bottom:18px
+    .manage-panel{
+      display:none;
+      border:1px solid var(--line);
+      background:var(--surface);
+      border-radius:18px;
+      padding:15px;
+      margin-bottom:18px;
+      box-shadow:var(--shadow)
     }
-    body.manage-mode .manage{display:block}
-    .manage-title{font-weight:700;margin-bottom:10px}
-    .manage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    body.manage-mode .manage-panel{display:block}
+    .manage-title{font-weight:700;margin-bottom:11px}
+    .manage-list{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px
+    }
     .manage-row{
-      display:flex;justify-content:space-between;align-items:center;gap:10px;
-      border:1px solid var(--line);background:#111827;border-radius:12px;padding:10px 12px
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+      border-radius:12px;
+      padding:10px 12px;
     }
     .manage-row label{display:flex;align-items:center;gap:9px;cursor:pointer}
     .manage-row input{width:18px;height:18px}
-    .section-title{font-size:17px;font-weight:700;margin:22px 0 10px}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .tool{
-      border:1px solid var(--line);border-radius:16px;padding:15px;min-height:126px;
-      background:linear-gradient(180deg,var(--card2),var(--card));
-      user-select:none;cursor:grab;touch-action:pan-y;transition:.15s ease
+    .section{
+      margin-top:26px;
     }
-    .tool:hover{border-color:#49617f;transform:translateY(-1px)}
-    .tool.dragging{opacity:.4;transform:scale(.98)}
-    .tool.drop-before{box-shadow:inset 4px 0 0 var(--accent)}
-    .tool a{display:flex;flex-direction:column;gap:8px;height:100%;color:inherit;text-decoration:none}
-    .head{display:flex;justify-content:space-between;align-items:center}
-    .icon{font-size:25px}
-    .handle{font-size:18px;color:#64748b;letter-spacing:-2px}
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:11px;
+    }
+    .section-title h2{margin:0;font-size:19px}
+    .section-title .count{font-size:12px;color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px
+    }
+    .tool{
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:17px;
+      background:var(--surface);
+      min-height:138px;
+      padding:15px;
+      user-select:none;
+      cursor:grab;
+      touch-action:pan-y;
+      transition:.14s ease;
+      box-shadow:var(--shadow);
+    }
+    .tool:hover{transform:translateY(-2px);border-color:#c6d2df}
+    .tool.dragging{opacity:.42;transform:scale(.98)}
+    .tool.drop-before{box-shadow:inset 4px 0 0 var(--accent),var(--shadow)}
+    .tool a{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      height:100%;
+      color:inherit;
+      text-decoration:none
+    }
+    .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .icon{
+      width:42px;height:42px;border-radius:13px;
+      display:grid;place-items:center;
+      background:var(--accent-soft);
+      font-size:24px
+    }
+    .handle{color:#98a2b3;font-size:19px;letter-spacing:-2px}
     .name{font-size:17px;font-weight:750;line-height:1.25}
     .desc{font-size:13px;line-height:1.45;color:var(--muted)}
-    .meta{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap}
+    .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
     .badge{
-      display:inline-flex;border:1px solid var(--line);background:#0f172a;color:#cbd5e1;
-      border-radius:999px;padding:3px 8px;font-size:11px
+      display:inline-flex;
+      align-items:center;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+      color:#5d6b7b;
+      border-radius:999px;
+      padding:3px 8px;
+      font-size:11px
     }
-    .badge.new{background:#082f49;border-color:#075985;color:#bae6fd}
-    .empty{display:none;color:var(--muted);text-align:center;padding:30px}
+    .badge.new{color:#0b5cab;border-color:#c5ddf8;background:#edf6ff}
+    .badge.web{color:#136c3f;border-color:#c8e8d7;background:#eefaf3}
+    .badge.win{color:#805400;border-color:#f0ddb3;background:#fff8e8}
+    .badge.pending{color:#8f2d24;border-color:#efc8c4;background:#fff5f4}
+    .recent-empty{
+      color:var(--muted);
+      font-size:14px;
+      border:1px dashed var(--line);
+      background:#fbfcfd;
+      border-radius:14px;
+      padding:14px
+    }
+    .win-card{
+      cursor:default
+    }
+    .win-card .handle{visibility:hidden}
+    .win-card .launch-note{
+      margin-top:auto;
+      font-size:12px;
+      color:var(--warning);
+      background:#fff9eb;
+      border:1px solid #f0dfb9;
+      border-radius:10px;
+      padding:8px 9px;
+    }
+    .empty{
+      display:none;
+      text-align:center;
+      color:var(--muted);
+      padding:34px 10px
+    }
     .toast{
-      display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
-      border:1px solid var(--line);background:#020617;color:#cbd5e1;
-      border-radius:999px;padding:9px 13px;font-size:12px;z-index:20
+      display:none;
+      position:fixed;
+      left:50%;bottom:22px;
+      transform:translateX(-50%);
+      background:#172033;
+      color:#fff;
+      border-radius:999px;
+      padding:9px 13px;
+      font-size:12px;
+      z-index:30;
+      box-shadow:0 6px 18px rgba(0,0,0,.18)
     }
-    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
     @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:520px){
+    @media(max-width:560px){
       .grid,.manage-list{grid-template-columns:1fr}
-      .buttons{width:100%}.buttons button{flex:1}
-      .wrap{padding:14px 12px 38px}
-      .tool{min-height:112px}
+      .actions{width:100%}
+      .actions button{flex:1}
+      .wrap{padding:15px 12px 40px}
+      .tool{min-height:120px}
     }
   </style>
 </head>
@@ -96,32 +222,65 @@
   <div class="top">
     <div>
       <h1>🧰 Environment Toolbox</h1>
-      <div class="sub">環境監測工具箱 · v2.0.1 · 2026/08/07</div>
+      <div class="sub">環境監測工具箱 · v3.0.0 · 2026/08/07</div>
     </div>
-    <div class="buttons">
-      <button id="manageBtn">⚙ 管理工具</button>
+    <div class="actions">
+      <button id="manageBtn">⚙ 管理</button>
       <button id="resetBtn">↺ 重設排序</button>
     </div>
   </div>
 
   <div class="search">
-    <input id="search" type="search" placeholder="搜尋：地下水、PM10、噪音、照片…">
+    <input id="search" type="search" placeholder="搜尋工具，例如：PM10、地下水、噪音、照片…">
   </div>
 
   <div class="tip">
-    💡 電腦可直接拖曳卡片排序；手機長按約 0.45 秒後拖曳。排序與隱藏設定會保留在這台裝置。
+    💡 電腦直接拖曳卡片排序；手機長按約 0.45 秒後拖曳。排序、隱藏與最近使用會記在這台裝置。
   </div>
 
-  <div class="manage">
+  <div class="manage-panel">
     <div class="manage-title">顯示 / 隱藏工具</div>
     <div class="manage-list" id="manageList"></div>
   </div>
 
+  <section class="section" id="recentSection">
+    <div class="section-title">
+      <h2>⭐ 最近使用</h2>
+      <span class="count">最多顯示 4 個</span>
+    </div>
+    <div id="recent"></div>
+  </section>
+
   <div id="sections"></div>
   <div class="empty" id="empty">找不到符合的工具。</div>
 
-  <footer>Environment Toolbox v2.0.1</footer>
+  <section class="section">
+    <div class="section-title">
+      <h2>💻 Windows 工具</h2>
+      <span class="count">本機程式</span>
+    </div>
+    <div class="grid">
+      <div class="tool win-card">
+        <div class="head"><div class="icon">🗺️</div><div class="handle">⠿</div></div>
+        <div class="name" style="margin-top:8px">GroundMap Pro</div>
+        <div class="desc">Windows 桌面版地圖 / 地下水調查工具</div>
+        <div class="meta" style="margin-top:8px"><span class="badge win">Windows App</span></div>
+        <div class="launch-note">GitHub Pages 無法直接啟動本機 EXE，之後可補下載或安裝入口。</div>
+      </div>
+
+      <div class="tool win-card">
+        <div class="head"><div class="icon">🚰</div><div class="handle">⠿</div></div>
+        <div class="name" style="margin-top:8px">放流水小幫手</div>
+        <div class="desc">Windows 桌面版放流水現場工具</div>
+        <div class="meta" style="margin-top:8px"><span class="badge win">Windows App</span></div>
+        <div class="launch-note">GitHub Pages 無法直接啟動本機 EXE，之後可補下載或安裝入口。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Environment Toolbox v3.0.0</footer>
 </div>
+
 <div class="toast" id="toast">已進入拖曳模式</div>
 
 <script>
@@ -139,15 +298,18 @@ const TOOLS=[
   {id:"noise-vibration",name:"噪音 / 振動助手",icon:"🔊",cat:"噪音振動",desc:"噪音與振動現場工具",version:"",url:BASE+"noise-vibration/"},
   {id:"noise-hourly",name:"噪音 24 小時資料助手",icon:"📈",cat:"噪音振動",desc:"逐秒資料與每小時統計",version:"",url:BASE+"noise-hourly-generator/"},
 
-  {id:"ems-air",name:"EMS-Air",icon:"🧪",cat:"儀器管理",desc:"空品車、小孔、高量採集器與儀器管理",version:"",url:BASE+"EMS-Air/",new:true}
+  {id:"noise-manager",name:"噪音管理系統",icon:"📋",cat:"管理系統",desc:"噪音相關管理系統",version:"",url:"",pending:true},
+  {id:"ems-air",name:"EMS-Air",icon:"🧪",cat:"管理系統",desc:"空品車、小孔、高量採集器與儀器管理",version:"",url:BASE+"EMS-Air/",new:true}
 ];
 
-const CATS=["現場工具","採樣助手","空氣監測","噪音振動","儀器管理"];
-const ORDER_KEY="environmentToolbox.order.v201";
-const HIDDEN_KEY="environmentToolbox.hidden.v201";
+const CATS=["現場工具","採樣助手","空氣監測","噪音振動","管理系統"];
+const ORDER_KEY="environmentToolbox.order.v300";
+const HIDDEN_KEY="environmentToolbox.hidden.v300";
+const RECENT_KEY="environmentToolbox.recent.v300";
 
 let order=loadOrder();
 let hidden=loadHidden();
+let recent=loadRecent();
 let q="";
 let manageMode=false;
 let dragId=null;
@@ -167,9 +329,22 @@ function loadHidden(){
   try{return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]"))}
   catch(e){return new Set()}
 }
+function loadRecent(){
+  try{
+    const r=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");
+    return r.filter(id=>TOOLS.some(t=>t.id===id)).slice(0,4);
+  }catch(e){return []}
+}
 function save(){
   localStorage.setItem(ORDER_KEY,JSON.stringify(order));
   localStorage.setItem(HIDDEN_KEY,JSON.stringify([...hidden]));
+  localStorage.setItem(RECENT_KEY,JSON.stringify(recent));
+}
+function addRecent(id){
+  recent=recent.filter(x=>x!==id);
+  recent.unshift(id);
+  recent=recent.slice(0,4);
+  save();
 }
 function matches(t){
   const s=q.trim().toLowerCase();
@@ -177,9 +352,48 @@ function matches(t){
   return [t.name,t.cat,t.desc,t.version].join(" ").toLowerCase().includes(s);
 }
 function iconFor(cat){
-  return {"現場工具":"📷","採樣助手":"🌍","空氣監測":"🌫️","噪音振動":"🔊","儀器管理":"🔧"}[cat]||"📦";
+  return {"現場工具":"📷","採樣助手":"🌍","空氣監測":"🌫️","噪音振動":"🔊","管理系統":"📋"}[cat]||"📦";
 }
+function cardHTML(t){
+  const meta = [
+    '<span class="badge web">Web</span>',
+    t.version?`<span class="badge">${t.version}</span>`:"",
+    t.new?`<span class="badge new">NEW</span>`:"",
+    t.pending?`<span class="badge pending">網址待補</span>`:""
+  ].join("");
+  return `
+    <div class="head">
+      <div class="icon">${t.icon}</div>
+      <div class="handle">⠿</div>
+    </div>
+    <div class="name">${t.name}</div>
+    <div class="desc">${t.desc}</div>
+    <div class="meta">${meta}</div>`;
+}
+function makeToolCard(t, enableDrag=true){
+  const card=document.createElement("div");
+  card.className="tool";
+  card.dataset.id=t.id;
+  card.draggable=enableDrag && !t.pending;
 
+  if(t.url){
+    const a=document.createElement("a");
+    a.href=t.url;a.target="_blank";a.rel="noopener";
+    a.innerHTML=cardHTML(t);
+    a.addEventListener("click",()=>{addRecent(t.id);renderRecent()});
+    card.appendChild(a);
+  }else{
+    card.innerHTML=cardHTML(t);
+    card.style.cursor="default";
+    card.querySelector(".handle").style.visibility="hidden";
+  }
+
+  if(enableDrag && !t.pending){
+    wireMouse(card);
+    wireTouch(card);
+  }
+  return card;
+}
 function renderManage(){
   const box=document.getElementById("manageList");
   box.innerHTML="";
@@ -197,7 +411,19 @@ function renderManage(){
     });
   });
 }
-
+function renderRecent(){
+  const box=document.getElementById("recent");
+  box.innerHTML="";
+  const list=recent.map(byId).filter(t=>t && !hidden.has(t.id) && t.url);
+  if(!list.length){
+    box.innerHTML='<div class="recent-empty">你點過工具後，最近使用會自動出現在這裡。</div>';
+    return;
+  }
+  const grid=document.createElement("div");
+  grid.className="grid";
+  list.forEach(t=>grid.appendChild(makeToolCard(t,false)));
+  box.appendChild(grid);
+}
 function render(){
   const root=document.getElementById("sections");
   root.innerHTML="";
@@ -205,44 +431,32 @@ function render(){
   const ordered=order.map(byId).filter(Boolean);
 
   CATS.forEach(cat=>{
-    const list=ordered.filter(t=>t.cat===cat&&matches(t)&&(manageMode||!hidden.has(t.id)));
+    const list=ordered.filter(t=>t.cat===cat && matches(t) && (manageMode || !hidden.has(t.id)));
     if(!list.length)return;
+
+    const section=document.createElement("section");
+    section.className="section";
 
     const title=document.createElement("div");
     title.className="section-title";
-    title.textContent=iconFor(cat)+" "+cat;
-    root.appendChild(title);
+    title.innerHTML=`<h2>${iconFor(cat)} ${cat}</h2><span class="count">${list.length} 個</span>`;
+    section.appendChild(title);
 
     const grid=document.createElement("div");
     grid.className="grid";
-
     list.forEach(t=>{
       count++;
-      const card=document.createElement("div");
-      card.className="tool";
-      card.dataset.id=t.id;
-      card.draggable=true;
-      card.innerHTML=`<a href="${t.url}" target="_blank" rel="noopener">
-        <div class="head"><span class="icon">${t.icon}</span><span class="handle">⠿</span></div>
-        <div class="name">${t.name}</div>
-        <div class="desc">${t.desc}</div>
-        <div class="meta">
-          ${t.version?`<span class="badge">${t.version}</span>`:""}
-          ${t.new?`<span class="badge new">NEW</span>`:""}
-        </div>
-      </a>`;
-      wireMouse(card);
-      wireTouch(card);
-      grid.appendChild(card);
+      grid.appendChild(makeToolCard(t,true));
     });
 
-    root.appendChild(grid);
+    section.appendChild(grid);
+    root.appendChild(section);
   });
 
   document.getElementById("empty").style.display=count?"none":"block";
   renderManage();
+  renderRecent();
 }
-
 function moveBefore(src,target){
   if(!src||!target||src===target)return;
   const s=order.indexOf(src);
@@ -251,17 +465,17 @@ function moveBefore(src,target){
   order.splice(order.indexOf(target),0,src);
   save();render();
 }
-
 function clearMarks(){
   document.querySelectorAll(".tool").forEach(x=>x.classList.remove("dragging","drop-before"));
 }
-
 function wireMouse(card){
   card.addEventListener("dragstart",e=>{
     dragId=card.dataset.id;
     card.classList.add("dragging");
-    e.dataTransfer.effectAllowed="move";
-    e.dataTransfer.setData("text/plain",dragId);
+    if(e.dataTransfer){
+      e.dataTransfer.effectAllowed="move";
+      e.dataTransfer.setData("text/plain",dragId);
+    }
   });
   card.addEventListener("dragend",()=>{dragId=null;clearMarks()});
   card.addEventListener("dragover",e=>{
@@ -274,7 +488,6 @@ function wireMouse(card){
     moveBefore(dragId,card.dataset.id);
   });
 }
-
 function wireTouch(card){
   card.addEventListener("pointerdown",e=>{
     if(e.pointerType==="mouse")return;
@@ -286,7 +499,6 @@ function wireTouch(card){
     },450);
     card._hold={timer,x,y};
   });
-
   card.addEventListener("pointermove",e=>{
     if(card._hold&&!touchDrag){
       if(Math.hypot(e.clientX-card._hold.x,e.clientY-card._hold.y)>10){
@@ -301,7 +513,6 @@ function wireTouch(card){
     const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".tool");
     if(target&&target.dataset.id!==touchDrag.id)target.classList.add("drop-before");
   },{passive:false});
-
   const finish=e=>{
     if(card._hold){clearTimeout(card._hold.timer);card._hold=null}
     if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;
@@ -314,7 +525,6 @@ function wireTouch(card){
   card.addEventListener("pointerup",finish);
   card.addEventListener("pointercancel",finish);
 }
-
 function showToast(){
   const t=document.getElementById("toast");
   t.style.display="block";
@@ -326,11 +536,11 @@ document.getElementById("search").addEventListener("input",e=>{q=e.target.value;
 document.getElementById("manageBtn").addEventListener("click",()=>{
   manageMode=!manageMode;
   document.body.classList.toggle("manage-mode",manageMode);
-  document.getElementById("manageBtn").textContent=manageMode?"✓ 完成管理":"⚙ 管理工具";
+  document.getElementById("manageBtn").textContent=manageMode?"✓ 完成管理":"⚙ 管理";
   render();
 });
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  if(confirm("恢復預設排序？隱藏設定會保留。")){
+  if(confirm("恢復預設排序？隱藏與最近使用會保留。")){
     order=TOOLS.map(t=>t.id);
     save();render();
   }
