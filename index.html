@@ -1,552 +1,281 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7f9">
-  <title>Environment Toolbox v3.0.0</title>
-  <style>
-    :root{
-      --bg:#f5f7fa;
-      --surface:#ffffff;
-      --surface-2:#f8fafc;
-      --text:#172033;
-      --muted:#667085;
-      --line:#dfe5ec;
-      --accent:#1976d2;
-      --accent-soft:#eaf3ff;
-      --shadow:0 5px 20px rgba(26,39,58,.07);
-      --danger:#b42318;
-      --success:#107c41;
-      --warning:#9a6700;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      min-height:100vh;
-      background:var(--bg);
-      color:var(--text);
-      font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif;
-    }
-    .wrap{max-width:1180px;margin:auto;padding:22px 16px 52px}
-    .top{
-      display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
-      flex-wrap:wrap;margin-bottom:18px
-    }
-    h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
-    .sub{margin-top:6px;color:var(--muted);font-size:14px}
-    .actions{display:flex;gap:8px;flex-wrap:wrap}
-    button,input{font:inherit}
-    button{
-      border:1px solid var(--line);
-      background:var(--surface);
-      color:var(--text);
-      border-radius:12px;
-      padding:10px 14px;
-      cursor:pointer;
-      box-shadow:0 1px 2px rgba(16,24,40,.03);
-    }
-    button:hover{border-color:#bcc7d5;background:#fbfdff}
-    button.primary{background:var(--accent);border-color:var(--accent);color:white}
-    .search{
-      display:flex;gap:8px;margin-bottom:16px
-    }
-    .search input{
-      width:100%;
-      border:1px solid var(--line);
-      background:var(--surface);
-      color:var(--text);
-      border-radius:14px;
-      padding:13px 14px;
-      outline:none;
-      box-shadow:0 1px 2px rgba(16,24,40,.03)
-    }
-    .search input:focus{border-color:#8bbcf0;box-shadow:0 0 0 3px #e8f2ff}
-    .tip{
-      border:1px solid #d8e8fb;
-      background:#f7fbff;
-      color:#3f5f7f;
-      border-radius:12px;
-      padding:10px 12px;
-      font-size:14px;
-      margin-bottom:18px;
-    }
-    .manage-panel{
-      display:none;
-      border:1px solid var(--line);
-      background:var(--surface);
-      border-radius:18px;
-      padding:15px;
-      margin-bottom:18px;
-      box-shadow:var(--shadow)
-    }
-    body.manage-mode .manage-panel{display:block}
-    .manage-title{font-weight:700;margin-bottom:11px}
-    .manage-list{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:8px
-    }
-    .manage-row{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      border:1px solid var(--line);
-      background:var(--surface-2);
-      border-radius:12px;
-      padding:10px 12px;
-    }
-    .manage-row label{display:flex;align-items:center;gap:9px;cursor:pointer}
-    .manage-row input{width:18px;height:18px}
-    .section{
-      margin-top:26px;
-    }
-    .section-title{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      margin-bottom:11px;
-    }
-    .section-title h2{margin:0;font-size:19px}
-    .section-title .count{font-size:12px;color:var(--muted)}
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:12px
-    }
-    .tool{
-      position:relative;
-      border:1px solid var(--line);
-      border-radius:17px;
-      background:var(--surface);
-      min-height:138px;
-      padding:15px;
-      user-select:none;
-      cursor:grab;
-      touch-action:pan-y;
-      transition:.14s ease;
-      box-shadow:var(--shadow);
-    }
-    .tool:hover{transform:translateY(-2px);border-color:#c6d2df}
-    .tool.dragging{opacity:.42;transform:scale(.98)}
-    .tool.drop-before{box-shadow:inset 4px 0 0 var(--accent),var(--shadow)}
-    .tool a{
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-      height:100%;
-      color:inherit;
-      text-decoration:none
-    }
-    .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .icon{
-      width:42px;height:42px;border-radius:13px;
-      display:grid;place-items:center;
-      background:var(--accent-soft);
-      font-size:24px
-    }
-    .handle{color:#98a2b3;font-size:19px;letter-spacing:-2px}
-    .name{font-size:17px;font-weight:750;line-height:1.25}
-    .desc{font-size:13px;line-height:1.45;color:var(--muted)}
-    .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      border:1px solid var(--line);
-      background:var(--surface-2);
-      color:#5d6b7b;
-      border-radius:999px;
-      padding:3px 8px;
-      font-size:11px
-    }
-    .badge.new{color:#0b5cab;border-color:#c5ddf8;background:#edf6ff}
-    .badge.web{color:#136c3f;border-color:#c8e8d7;background:#eefaf3}
-    .badge.win{color:#805400;border-color:#f0ddb3;background:#fff8e8}
-    .badge.pending{color:#8f2d24;border-color:#efc8c4;background:#fff5f4}
-    .recent-empty{
-      color:var(--muted);
-      font-size:14px;
-      border:1px dashed var(--line);
-      background:#fbfcfd;
-      border-radius:14px;
-      padding:14px
-    }
-    .win-card{
-      cursor:default
-    }
-    .win-card .handle{visibility:hidden}
-    .win-card .launch-note{
-      margin-top:auto;
-      font-size:12px;
-      color:var(--warning);
-      background:#fff9eb;
-      border:1px solid #f0dfb9;
-      border-radius:10px;
-      padding:8px 9px;
-    }
-    .empty{
-      display:none;
-      text-align:center;
-      color:var(--muted);
-      padding:34px 10px
-    }
-    .toast{
-      display:none;
-      position:fixed;
-      left:50%;bottom:22px;
-      transform:translateX(-50%);
-      background:#172033;
-      color:#fff;
-      border-radius:999px;
-      padding:9px 13px;
-      font-size:12px;
-      z-index:30;
-      box-shadow:0 6px 18px rgba(0,0,0,.18)
-    }
-    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){
-      .grid,.manage-list{grid-template-columns:1fr}
-      .actions{width:100%}
-      .actions button{flex:1}
-      .wrap{padding:15px 12px 40px}
-      .tool{min-height:120px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fb">
+<title>Environment Toolbox v4.0.0</title>
+<style>
+:root{
+  --bg:#f7f8fb;--surface:#fff;--surface2:#f2f5f8;--text:#1f2937;--muted:#667085;
+  --line:#dfe5ec;--accent:#1976d2;--accentSoft:#eaf3ff;--shadow:0 5px 18px rgba(31,41,55,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:22px 16px 50px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(27px,4vw,38px)}
+.sub{color:var(--muted);margin-top:5px;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,input{font:inherit}
+button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer}
+button:hover{background:#fbfdff;border-color:#bec9d6}
+.search{margin:18px 0 12px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.search input{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;outline:none}
+.search input:focus{border-color:#8bbcf0;box-shadow:0 0 0 3px #e8f2ff}
+.tip{border:1px solid #d6e7fb;background:#f7fbff;color:#486581;border-radius:12px;padding:10px 12px;font-size:14px}
+.panel{display:none;margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+body.manage .panel{display:block}
+.manage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.manage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:9px 11px}
+.manage-row label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.manage-row input{width:18px;height:18px}
+.section{margin-top:26px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.section-head h2{margin:0;font-size:19px}
+.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:17px;min-height:142px;padding:15px;box-shadow:var(--shadow);cursor:grab;user-select:none;touch-action:pan-y;transition:.14s ease}
+.card:hover{transform:translateY(-2px);border-color:#c3ceda}
+.card.dragging{opacity:.42;transform:scale(.98)}
+.card.drop-before{box-shadow:inset 4px 0 0 var(--accent),var(--shadow)}
+.card a{color:inherit;text-decoration:none;height:100%;display:flex;flex-direction:column;gap:8px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.icon{width:42px;height:42px;border-radius:13px;background:var(--accentSoft);display:grid;place-items:center;font-size:24px}
+.tools{display:flex;align-items:center;gap:6px}
+.star{border:0;background:transparent;padding:2px 4px;font-size:19px;box-shadow:none}
+.handle{color:#98a2b3;font-size:18px;letter-spacing:-2px}
+.name{font-weight:750;font-size:17px;line-height:1.25}
+.desc{font-size:13px;line-height:1.45;color:var(--muted)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.badge{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px 8px;font-size:11px;color:#5f6c7b}
+.badge.web{background:#eefaf3;border-color:#c8e8d7;color:#136c3f}
+.badge.repo{background:#f5f3ff;border-color:#ded7fb;color:#5b4aa2}
+.badge.win{background:#fff8e8;border-color:#f0ddb3;color:#805400}
+.badge.fav{background:#fff8df;border-color:#f2df98;color:#856404}
+.notice{margin-top:auto;border:1px solid #f0ddb3;background:#fff9eb;color:#805400;border-radius:10px;padding:8px;font-size:12px}
+.empty{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:13px;background:#fbfcfd}
+.hidden{display:none!important}
+.toast{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:9px 13px;border-radius:999px;font-size:12px;z-index:50}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.manage-grid{grid-template-columns:1fr}.actions{width:100%}.actions button{flex:1}.search{grid-template-columns:1fr}.wrap{padding:14px 12px 38px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div>
       <h1>🧰 Environment Toolbox</h1>
-      <div class="sub">環境監測工具箱 · v3.0.0 · 2026/08/07</div>
+      <div class="sub">環境監測作業平台 · v4.0.0 · 2026/08/07</div>
     </div>
     <div class="actions">
       <button id="manageBtn">⚙ 管理</button>
-      <button id="resetBtn">↺ 重設排序</button>
+      <button id="resetBtn">↺ 重設個人設定</button>
     </div>
   </div>
 
   <div class="search">
-    <input id="search" type="search" placeholder="搜尋工具，例如：PM10、地下水、噪音、照片…">
+    <input id="search" type="search" placeholder="快速啟動：輸入 PM10、地下水、照片、噪音…">
+    <button id="launchBtn">🚀 開啟第一個結果</button>
+  </div>
+  <div class="tip">💡 可拖曳排序、⭐ 收藏、隱藏工具；手機長按卡片約 0.45 秒後拖曳。設定只存在你的瀏覽器，不會改到 GitHub 專案。</div>
+
+  <div class="panel">
+    <strong>顯示 / 隱藏工具</strong>
+    <div class="manage-grid" id="manageGrid" style="margin-top:10px"></div>
   </div>
 
-  <div class="tip">
-    💡 電腦直接拖曳卡片排序；手機長按約 0.45 秒後拖曳。排序、隱藏與最近使用會記在這台裝置。
-  </div>
+  <section class="section">
+    <div class="section-head"><h2>⭐ 常用</h2><span class="count" id="favCount"></span></div>
+    <div id="favorites"></div>
+  </section>
 
-  <div class="manage-panel">
-    <div class="manage-title">顯示 / 隱藏工具</div>
-    <div class="manage-list" id="manageList"></div>
-  </div>
-
-  <section class="section" id="recentSection">
-    <div class="section-title">
-      <h2>⭐ 最近使用</h2>
-      <span class="count">最多顯示 4 個</span>
-    </div>
+  <section class="section">
+    <div class="section-head"><h2>🕘 最近使用</h2><span class="count">最多 4 個</span></div>
     <div id="recent"></div>
   </section>
 
   <div id="sections"></div>
-  <div class="empty" id="empty">找不到符合的工具。</div>
-
-  <section class="section">
-    <div class="section-title">
-      <h2>💻 Windows 工具</h2>
-      <span class="count">本機程式</span>
-    </div>
-    <div class="grid">
-      <div class="tool win-card">
-        <div class="head"><div class="icon">🗺️</div><div class="handle">⠿</div></div>
-        <div class="name" style="margin-top:8px">GroundMap Pro</div>
-        <div class="desc">Windows 桌面版地圖 / 地下水調查工具</div>
-        <div class="meta" style="margin-top:8px"><span class="badge win">Windows App</span></div>
-        <div class="launch-note">GitHub Pages 無法直接啟動本機 EXE，之後可補下載或安裝入口。</div>
-      </div>
-
-      <div class="tool win-card">
-        <div class="head"><div class="icon">🚰</div><div class="handle">⠿</div></div>
-        <div class="name" style="margin-top:8px">放流水小幫手</div>
-        <div class="desc">Windows 桌面版放流水現場工具</div>
-        <div class="meta" style="margin-top:8px"><span class="badge win">Windows App</span></div>
-        <div class="launch-note">GitHub Pages 無法直接啟動本機 EXE，之後可補下載或安裝入口。</div>
-      </div>
-    </div>
-  </section>
-
-  <footer>Environment Toolbox v3.0.0</footer>
+  <footer>Environment Toolbox v4.0.0 · tools.json 管理</footer>
 </div>
-
 <div class="toast" id="toast">已進入拖曳模式</div>
 
 <script>
-const BASE="https://slow70429-tech.github.io/";
+const FALLBACK_TOOLS = [{"id": "ems-photo", "name": "EMS Photo", "icon": "📷", "category": "現場助手", "description": "照片日期標註與批次處理", "type": "web", "url": "https://slow70429-tech.github.io/EMS-Photo/", "repo": "EMS-Photo", "version": "v1.x", "favorite": true, "hidden": false}, {"id": "environmental-field-assistant", "name": "Environmental Field Assistant", "icon": "🧰", "category": "現場助手", "description": "環境監測現場輔助工具", "type": "repo", "url": "https://github.com/slow70429-tech/environmental-field-assistant", "repo": "environmental-field-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "noise-vibration-form-assistant", "name": "Noise Vibration Form Assistant", "icon": "📝", "category": "現場助手", "description": "噪音振動表單助手", "type": "repo", "url": "https://github.com/slow70429-tech/noise-vibration-form-assistant", "repo": "noise-vibration-form-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "groundwater-sampling", "name": "地下水採樣助手", "icon": "💧", "category": "採樣助手", "description": "地下水採樣、洗井與現場計算", "type": "web", "url": "https://slow70429-tech.github.io/groundwater-sampling/", "repo": "groundwater-sampling", "version": "v3.x", "favorite": true, "hidden": false}, {"id": "gw-lowflow-assistant", "name": "微洗井助手", "icon": "🚰", "category": "採樣助手", "description": "低流量洗井與穩定判定", "type": "web", "url": "https://slow70429-tech.github.io/gw-lowflow-assistant/", "repo": "gw-lowflow-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "river-sampling", "name": "河川採樣助手", "icon": "🌊", "category": "採樣助手", "description": "河川採樣位置與深度輔助", "type": "web", "url": "https://slow70429-tech.github.io/river-sampling/", "repo": "river-sampling", "version": "v7.x", "favorite": true, "hidden": false}, {"id": "groundwater-survey", "name": "地下水背景調查助手", "icon": "🧭", "category": "採樣助手", "description": "地下水背景調查工具", "type": "repo", "url": "https://github.com/slow70429-tech/groundwater-survey", "repo": "groundwater-survey", "version": "", "favorite": false, "hidden": false}, {"id": "pm10-1hr", "name": "PM10 一小時助手", "icon": "🌫️", "category": "空氣監測", "description": "一小時 PM10 與天氣資料工具", "type": "web", "url": "https://slow70429-tech.github.io/PM10-Assistant-1HR/", "repo": "PM10-Assistant-1HR", "version": "", "favorite": true, "hidden": false}, {"id": "pm10-pro", "name": "PM10 24 小時助手", "icon": "🌤️", "category": "空氣監測", "description": "24 小時 PM10 與逐時氣象資料", "type": "web", "url": "https://slow70429-tech.github.io/PM10-Assistant-Pro/", "repo": "PM10-Assistant-Pro", "version": "", "favorite": false, "hidden": false}, {"id": "noise-vibration", "name": "噪音 / 振動助手", "icon": "🔊", "category": "噪音振動", "description": "噪音與振動現場工具", "type": "web", "url": "https://slow70429-tech.github.io/noise-vibration/", "repo": "noise-vibration", "version": "", "favorite": false, "hidden": false}, {"id": "noise-hourly-generator", "name": "噪音 24 小時資料助手", "icon": "📈", "category": "噪音振動", "description": "噪音逐秒與每小時資料產生", "type": "web", "url": "https://slow70429-tech.github.io/noise-hourly-generator/", "repo": "noise-hourly-generator", "version": "", "favorite": false, "hidden": false}, {"id": "ems-manager", "name": "EMS Manager", "icon": "📋", "category": "管理系統", "description": "環境監測管理系統", "type": "repo", "url": "https://github.com/slow70429-tech/EMS-Manager", "repo": "EMS-Manager", "version": "", "favorite": false, "hidden": false}, {"id": "ems-air", "name": "EMS-Air", "icon": "🧪", "category": "管理系統", "description": "空氣監測儀器管理", "type": "web", "url": "https://slow70429-tech.github.io/EMS-Air/", "repo": "EMS-Air", "version": "", "favorite": true, "hidden": false}, {"id": "work-schedule-assistant", "name": "Work Schedule Assistant", "icon": "🗓️", "category": "管理系統", "description": "工作排程助手", "type": "repo", "url": "https://github.com/slow70429-tech/work-schedule-assistant", "repo": "work-schedule-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "ems-dashboard", "name": "EMS Dashboard", "icon": "📊", "category": "管理系統", "description": "EMS 儀表板", "type": "repo", "url": "https://github.com/slow70429-tech/EMS-Dashboard", "repo": "EMS-Dashboard", "version": "", "favorite": false, "hidden": true}, {"id": "ems-ai-forms", "name": "EMS AI Forms", "icon": "🤖", "category": "AI 工具", "description": "AI 表單工具", "type": "repo", "url": "https://github.com/slow70429-tech/EMS-AI-Forms", "repo": "EMS-AI-Forms", "version": "", "favorite": false, "hidden": false}, {"id": "desktop-tutorial", "name": "Desktop Tutorial", "icon": "📚", "category": "教學", "description": "桌面版教學專案", "type": "repo", "url": "https://github.com/slow70429-tech/desktop-tutorial", "repo": "desktop-tutorial", "version": "", "favorite": false, "hidden": true}, {"id": "groundmap-pro", "name": "GroundMap Pro", "icon": "🗺️", "category": "Windows 工具", "description": "Windows 桌面版地圖 / 地下水調查工具", "type": "windows", "url": "", "repo": "GroundMap-Pro", "version": "v1.0.0", "favorite": false, "hidden": false}, {"id": "effluent-helper", "name": "放流水小幫手", "icon": "🚿", "category": "Windows 工具", "description": "Windows 桌面版放流水現場工具", "type": "windows", "url": "", "repo": "", "version": "", "favorite": false, "hidden": false}];
+const CATS=["現場助手","採樣助手","空氣監測","噪音振動","管理系統","AI 工具","Windows 工具","教學"];
+const ORDER_KEY="envtb.v400.order", HIDDEN_KEY="envtb.v400.hidden", FAV_KEY="envtb.v400.fav", RECENT_KEY="envtb.v400.recent";
 
-const TOOLS=[
-  {id:"ems-photo",name:"EMS Photo",icon:"📷",cat:"現場工具",desc:"照片日期標註與批次處理",version:"v1.x",url:BASE+"EMS-Photo/",new:true},
+let TOOLS=[], order=[], hidden=new Set(), favorites=new Set(), recent=[], q="", manage=false, dragId=null, touchDrag=null;
 
-  {id:"groundwater",name:"地下水採樣助手",icon:"💧",cat:"採樣助手",desc:"井體積、洗井量、採樣深度等現場計算",version:"v3.x",url:BASE+"groundwater-sampling/"},
-  {id:"lowflow",name:"微洗井助手",icon:"🚰",cat:"採樣助手",desc:"低流量洗井與穩定判定",version:"",url:BASE+"gw-lowflow-assistant/"},
-  {id:"river",name:"河川採樣助手",icon:"🌊",cat:"採樣助手",desc:"河寬、水深與採樣位置輔助",version:"v7.x",url:BASE+"river-sampling/"},
-
-  {id:"pm10-1hr",name:"PM10 一小時助手",icon:"🌫️",cat:"空氣監測",desc:"一小時 PM10 與天氣資料輸出",version:"",url:BASE+"PM10-Assistant-1HR/"},
-  {id:"pm10-pro",name:"PM10 24 小時助手",icon:"🌤️",cat:"空氣監測",desc:"24 小時 PM10 與逐時氣象資料",version:"",url:BASE+"PM10-Assistant-Pro/"},
-  {id:"noise-vibration",name:"噪音 / 振動助手",icon:"🔊",cat:"噪音振動",desc:"噪音與振動現場工具",version:"",url:BASE+"noise-vibration/"},
-  {id:"noise-hourly",name:"噪音 24 小時資料助手",icon:"📈",cat:"噪音振動",desc:"逐秒資料與每小時統計",version:"",url:BASE+"noise-hourly-generator/"},
-
-  {id:"noise-manager",name:"噪音管理系統",icon:"📋",cat:"管理系統",desc:"噪音相關管理系統",version:"",url:"",pending:true},
-  {id:"ems-air",name:"EMS-Air",icon:"🧪",cat:"管理系統",desc:"空品車、小孔、高量採集器與儀器管理",version:"",url:BASE+"EMS-Air/",new:true}
-];
-
-const CATS=["現場工具","採樣助手","空氣監測","噪音振動","管理系統"];
-const ORDER_KEY="environmentToolbox.order.v300";
-const HIDDEN_KEY="environmentToolbox.hidden.v300";
-const RECENT_KEY="environmentToolbox.recent.v300";
-
-let order=loadOrder();
-let hidden=loadHidden();
-let recent=loadRecent();
-let q="";
-let manageMode=false;
-let dragId=null;
-let touchDrag=null;
-
-function byId(id){return TOOLS.find(t=>t.id===id)}
-function loadOrder(){
+async function loadTools(){
   try{
-    const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
-    const ids=TOOLS.map(t=>t.id);
-    const valid=saved.filter(id=>ids.includes(id));
-    ids.forEach(id=>{if(!valid.includes(id))valid.push(id)});
-    return valid;
-  }catch(e){return TOOLS.map(t=>t.id)}
+    const r=await fetch("./tools.json",{cache:"no-store"});
+    if(!r.ok) throw new Error();
+    TOOLS=await r.json();
+  }catch(e){TOOLS=FALLBACK_TOOLS}
+  initState(); render();
 }
-function loadHidden(){
-  try{return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]"))}
-  catch(e){return new Set()}
-}
-function loadRecent(){
+function initState(){
+  const ids=TOOLS.map(x=>x.id);
   try{
-    const r=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");
-    return r.filter(id=>TOOLS.some(t=>t.id===id)).slice(0,4);
-  }catch(e){return []}
+    const s=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
+    order=s.filter(x=>ids.includes(x));
+  }catch(e){order=[]}
+  ids.forEach(id=>{if(!order.includes(id))order.push(id)});
+
+  try{hidden=new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]"))}
+  catch(e){hidden=new Set(TOOLS.filter(x=>x.hidden).map(x=>x.id))}
+  if(localStorage.getItem(HIDDEN_KEY)===null) hidden=new Set(TOOLS.filter(x=>x.hidden).map(x=>x.id));
+
+  try{favorites=new Set(JSON.parse(localStorage.getItem(FAV_KEY)||"[]"))}
+  catch(e){favorites=new Set(TOOLS.filter(x=>x.favorite).map(x=>x.id))}
+  if(localStorage.getItem(FAV_KEY)===null) favorites=new Set(TOOLS.filter(x=>x.favorite).map(x=>x.id));
+
+  try{recent=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]").filter(x=>ids.includes(x)).slice(0,4)}
+  catch(e){recent=[]}
 }
 function save(){
   localStorage.setItem(ORDER_KEY,JSON.stringify(order));
   localStorage.setItem(HIDDEN_KEY,JSON.stringify([...hidden]));
+  localStorage.setItem(FAV_KEY,JSON.stringify([...favorites]));
   localStorage.setItem(RECENT_KEY,JSON.stringify(recent));
 }
-function addRecent(id){
-  recent=recent.filter(x=>x!==id);
-  recent.unshift(id);
-  recent=recent.slice(0,4);
-  save();
-}
-function matches(t){
+function byId(id){return TOOLS.find(x=>x.id===id)}
+function match(t){
   const s=q.trim().toLowerCase();
   if(!s)return true;
-  return [t.name,t.cat,t.desc,t.version].join(" ").toLowerCase().includes(s);
+  return [t.name,t.category,t.description,t.repo,t.version].join(" ").toLowerCase().includes(s)
 }
-function iconFor(cat){
-  return {"現場工具":"📷","採樣助手":"🌍","空氣監測":"🌫️","噪音振動":"🔊","管理系統":"📋"}[cat]||"📦";
+function typeBadge(t){
+  if(t.type==="web") return '<span class="badge web">Web</span>';
+  if(t.type==="windows") return '<span class="badge win">Windows App</span>';
+  return '<span class="badge repo">Repository</span>';
 }
-function cardHTML(t){
-  const meta = [
-    '<span class="badge web">Web</span>',
-    t.version?`<span class="badge">${t.version}</span>`:"",
-    t.new?`<span class="badge new">NEW</span>`:"",
-    t.pending?`<span class="badge pending">網址待補</span>`:""
-  ].join("");
-  return `
-    <div class="head">
-      <div class="icon">${t.icon}</div>
-      <div class="handle">⠿</div>
-    </div>
-    <div class="name">${t.name}</div>
-    <div class="desc">${t.desc}</div>
-    <div class="meta">${meta}</div>`;
+function addRecent(id){
+  recent=recent.filter(x=>x!==id); recent.unshift(id); recent=recent.slice(0,4); save(); renderRecent();
 }
-function makeToolCard(t, enableDrag=true){
+function toggleFav(id){
+  favorites.has(id)?favorites.delete(id):favorites.add(id); save(); render();
+}
+function makeCard(t,drag=true){
   const card=document.createElement("div");
-  card.className="tool";
-  card.dataset.id=t.id;
-  card.draggable=enableDrag && !t.pending;
+  card.className="card"; card.dataset.id=t.id;
+  card.draggable=drag && t.type!=="windows";
+  const body=`<div class="head"><div class="icon">${t.icon}</div><div class="tools">
+    <button class="star" type="button" data-star="${t.id}" title="收藏">${favorites.has(t.id)?"⭐":"☆"}</button>
+    <span class="handle">⠿</span></div></div>
+    <div class="name">${t.name}</div>
+    <div class="desc">${t.description}</div>
+    <div class="meta">${typeBadge(t)}${t.version?`<span class="badge">${t.version}</span>`:""}${favorites.has(t.id)?'<span class="badge fav">常用</span>':""}</div>`;
 
   if(t.url){
-    const a=document.createElement("a");
-    a.href=t.url;a.target="_blank";a.rel="noopener";
-    a.innerHTML=cardHTML(t);
-    a.addEventListener("click",()=>{addRecent(t.id);renderRecent()});
+    const a=document.createElement("a"); a.href=t.url; a.target="_blank"; a.rel="noopener"; a.innerHTML=body;
+    a.addEventListener("click",e=>{
+      if(e.target.closest(".star")){e.preventDefault();return}
+      addRecent(t.id);
+    });
     card.appendChild(a);
   }else{
-    card.innerHTML=cardHTML(t);
+    card.innerHTML=body+`<div class="notice">此項是 Windows 本機程式，GitHub Pages 不能直接啟動 EXE。</div>`;
     card.style.cursor="default";
-    card.querySelector(".handle").style.visibility="hidden";
+    const h=card.querySelector(".handle"); if(h)h.style.visibility="hidden";
   }
-
-  if(enableDrag && !t.pending){
-    wireMouse(card);
-    wireTouch(card);
-  }
-  return card;
+  card.querySelector(".star").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleFav(t.id)});
+  if(drag && t.type!=="windows"){wireMouse(card);wireTouch(card)}
+  return card
 }
-function renderManage(){
-  const box=document.getElementById("manageList");
-  box.innerHTML="";
-  order.map(byId).filter(Boolean).forEach(t=>{
-    const row=document.createElement("div");
-    row.className="manage-row";
-    row.innerHTML=`<label><input type="checkbox" data-id="${t.id}" ${hidden.has(t.id)?"":"checked"}><span>${t.icon} ${t.name}</span></label><span class="badge">${t.cat}</span>`;
-    box.appendChild(row);
-  });
-  box.querySelectorAll("input").forEach(cb=>{
-    cb.addEventListener("change",e=>{
-      const id=e.target.dataset.id;
-      e.target.checked?hidden.delete(id):hidden.add(id);
-      save();render();
-    });
-  });
+function renderGrid(target,list,drag=false){
+  target.innerHTML="";
+  if(!list.length){target.innerHTML='<div class="empty">目前沒有項目。</div>';return}
+  const grid=document.createElement("div");grid.className="grid";
+  list.forEach(t=>grid.appendChild(makeCard(t,drag)));target.appendChild(grid);
+}
+function renderFav(){
+  const list=order.map(byId).filter(t=>t&&favorites.has(t.id)&&!hidden.has(t.id)&&match(t));
+  renderGrid(document.getElementById("favorites"),list,false);
+  document.getElementById("favCount").textContent=`${list.length} 個`;
 }
 function renderRecent(){
-  const box=document.getElementById("recent");
-  box.innerHTML="";
-  const list=recent.map(byId).filter(t=>t && !hidden.has(t.id) && t.url);
-  if(!list.length){
-    box.innerHTML='<div class="recent-empty">你點過工具後，最近使用會自動出現在這裡。</div>';
-    return;
-  }
-  const grid=document.createElement("div");
-  grid.className="grid";
-  list.forEach(t=>grid.appendChild(makeToolCard(t,false)));
-  box.appendChild(grid);
+  const list=recent.map(byId).filter(t=>t&&!hidden.has(t.id)&&match(t));
+  renderGrid(document.getElementById("recent"),list,false);
 }
-function render(){
-  const root=document.getElementById("sections");
-  root.innerHTML="";
-  let count=0;
-  const ordered=order.map(byId).filter(Boolean);
-
-  CATS.forEach(cat=>{
-    const list=ordered.filter(t=>t.cat===cat && matches(t) && (manageMode || !hidden.has(t.id)));
-    if(!list.length)return;
-
-    const section=document.createElement("section");
-    section.className="section";
-
-    const title=document.createElement("div");
-    title.className="section-title";
-    title.innerHTML=`<h2>${iconFor(cat)} ${cat}</h2><span class="count">${list.length} 個</span>`;
-    section.appendChild(title);
-
-    const grid=document.createElement("div");
-    grid.className="grid";
-    list.forEach(t=>{
-      count++;
-      grid.appendChild(makeToolCard(t,true));
-    });
-
-    section.appendChild(grid);
-    root.appendChild(section);
+function renderManage(){
+  const root=document.getElementById("manageGrid");root.innerHTML="";
+  order.map(byId).filter(Boolean).forEach(t=>{
+    const r=document.createElement("div");r.className="manage-row";
+    r.innerHTML=`<label><input type="checkbox" data-id="${t.id}" ${hidden.has(t.id)?"":"checked"}><span>${t.icon} ${t.name}</span></label><span class="badge">${t.category}</span>`;
+    root.appendChild(r)
   });
-
-  document.getElementById("empty").style.display=count?"none":"block";
-  renderManage();
-  renderRecent();
+  root.querySelectorAll("input").forEach(cb=>cb.addEventListener("change",e=>{
+    e.target.checked?hidden.delete(e.target.dataset.id):hidden.add(e.target.dataset.id);save();render()
+  }))
 }
+function renderSections(){
+  const root=document.getElementById("sections");root.innerHTML="";
+  const ordered=order.map(byId).filter(Boolean);
+  CATS.forEach(cat=>{
+    const list=ordered.filter(t=>t.category===cat&&match(t)&&(manage||!hidden.has(t.id)));
+    if(!list.length)return;
+    const sec=document.createElement("section");sec.className="section";
+    sec.innerHTML=`<div class="section-head"><h2>${cat}</h2><span class="count">${list.length} 個</span></div>`;
+    const holder=document.createElement("div");renderGrid(holder,list,true);sec.appendChild(holder);root.appendChild(sec)
+  })
+}
+function render(){renderManage();renderFav();renderRecent();renderSections()}
 function moveBefore(src,target){
   if(!src||!target||src===target)return;
-  const s=order.indexOf(src);
-  if(s<0||order.indexOf(target)<0)return;
-  order.splice(s,1);
-  order.splice(order.indexOf(target),0,src);
-  save();render();
+  const si=order.indexOf(src);if(si<0||order.indexOf(target)<0)return;
+  order.splice(si,1);order.splice(order.indexOf(target),0,src);save();render()
 }
-function clearMarks(){
-  document.querySelectorAll(".tool").forEach(x=>x.classList.remove("dragging","drop-before"));
-}
+function clearMarks(){document.querySelectorAll(".card").forEach(x=>x.classList.remove("dragging","drop-before"))}
 function wireMouse(card){
-  card.addEventListener("dragstart",e=>{
-    dragId=card.dataset.id;
-    card.classList.add("dragging");
-    if(e.dataTransfer){
-      e.dataTransfer.effectAllowed="move";
-      e.dataTransfer.setData("text/plain",dragId);
-    }
-  });
+  card.addEventListener("dragstart",e=>{dragId=card.dataset.id;card.classList.add("dragging");if(e.dataTransfer)e.dataTransfer.setData("text/plain",dragId)});
   card.addEventListener("dragend",()=>{dragId=null;clearMarks()});
-  card.addEventListener("dragover",e=>{
-    e.preventDefault();
-    if(dragId&&dragId!==card.dataset.id)card.classList.add("drop-before");
-  });
+  card.addEventListener("dragover",e=>{e.preventDefault();if(dragId&&dragId!==card.dataset.id)card.classList.add("drop-before")});
   card.addEventListener("dragleave",()=>card.classList.remove("drop-before"));
-  card.addEventListener("drop",e=>{
-    e.preventDefault();
-    moveBefore(dragId,card.dataset.id);
-  });
+  card.addEventListener("drop",e=>{e.preventDefault();moveBefore(dragId,card.dataset.id)})
 }
 function wireTouch(card){
   card.addEventListener("pointerdown",e=>{
-    if(e.pointerType==="mouse")return;
-    const x=e.clientX,y=e.clientY;
-    const timer=setTimeout(()=>{
-      touchDrag={id:card.dataset.id,pointerId:e.pointerId,card};
-      card.classList.add("dragging");
-      showToast();
-    },450);
-    card._hold={timer,x,y};
+    if(e.pointerType==="mouse"||e.target.closest(".star"))return;
+    const x=e.clientX,y=e.clientY,timer=setTimeout(()=>{touchDrag={id:card.dataset.id,pointerId:e.pointerId,card};card.classList.add("dragging");showToast()},450);
+    card._hold={timer,x,y}
   });
   card.addEventListener("pointermove",e=>{
     if(card._hold&&!touchDrag){
-      if(Math.hypot(e.clientX-card._hold.x,e.clientY-card._hold.y)>10){
-        clearTimeout(card._hold.timer);card._hold=null;
-      }
-      return;
+      if(Math.hypot(e.clientX-card._hold.x,e.clientY-card._hold.y)>10){clearTimeout(card._hold.timer);card._hold=null} return
     }
     if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;
-    e.preventDefault();
-    clearMarks();
-    touchDrag.card.classList.add("dragging");
-    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".tool");
-    if(target&&target.dataset.id!==touchDrag.id)target.classList.add("drop-before");
+    e.preventDefault();clearMarks();touchDrag.card.classList.add("dragging");
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");
+    if(t&&t.dataset.id&&t.dataset.id!==touchDrag.id)t.classList.add("drop-before")
   },{passive:false});
   const finish=e=>{
     if(card._hold){clearTimeout(card._hold.timer);card._hold=null}
     if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;
-    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".tool");
-    const src=touchDrag.id;
-    touchDrag=null;
-    clearMarks();
-    if(target)moveBefore(src,target.dataset.id);
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");const src=touchDrag.id;touchDrag=null;clearMarks();
+    if(t&&t.dataset.id)moveBefore(src,t.dataset.id)
   };
-  card.addEventListener("pointerup",finish);
-  card.addEventListener("pointercancel",finish);
+  card.addEventListener("pointerup",finish);card.addEventListener("pointercancel",finish)
 }
-function showToast(){
-  const t=document.getElementById("toast");
-  t.style.display="block";
-  clearTimeout(t._timer);
-  t._timer=setTimeout(()=>t.style.display="none",1100);
+function showToast(){const t=document.getElementById("toast");t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",1000)}
+function firstResult(){
+  return order.map(byId).find(t=>t&&match(t)&&!hidden.has(t.id)&&t.url)
 }
-
 document.getElementById("search").addEventListener("input",e=>{q=e.target.value;render()});
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("launchBtn").click()});
+document.getElementById("launchBtn").addEventListener("click",()=>{
+  const t=firstResult();if(!t){alert("沒有可開啟的結果");return}addRecent(t.id);window.open(t.url,"_blank","noopener")
+});
 document.getElementById("manageBtn").addEventListener("click",()=>{
-  manageMode=!manageMode;
-  document.body.classList.toggle("manage-mode",manageMode);
-  document.getElementById("manageBtn").textContent=manageMode?"✓ 完成管理":"⚙ 管理";
-  render();
+  manage=!manage;document.body.classList.toggle("manage",manage);document.getElementById("manageBtn").textContent=manage?"✓ 完成管理":"⚙ 管理";render()
 });
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  if(confirm("恢復預設排序？隱藏與最近使用會保留。")){
-    order=TOOLS.map(t=>t.id);
-    save();render();
-  }
+  if(!confirm("要清除拖曳排序、收藏、隱藏與最近使用嗎？"))return;
+  [ORDER_KEY,HIDDEN_KEY,FAV_KEY,RECENT_KEY].forEach(k=>localStorage.removeItem(k));initState();render()
 });
-
-render();
+loadTools();
 </script>
 </body>
 </html>

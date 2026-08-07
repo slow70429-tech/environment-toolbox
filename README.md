@@ -1,36 +1,45 @@
-# Environment Toolbox v3.0.0
+# Environment Toolbox v4.0.0
 
 更新日期：2026/08/07
 
-## v3.0.0
-- 全面改為淺色模式
-- 新增「最近使用」
-- 保留拖曳排序
-- 保留手機長按拖曳
-- 保留顯示 / 隱藏
-- 新增「管理系統」分類
-- 加回「噪音管理系統」
-- 新增 Windows 工具區
-- GroundMap Pro 與放流水小幫手列為 Windows App
+## 核心更新
+- 改為 tools.json 管理工具清單
+- 淺色模式
+- 快速搜尋 / Enter 或按鈕開啟第一個結果
+- ⭐ 常用收藏
+- 🕘 最近使用
+- 拖曳排序
+- 手機長按拖曳
+- 顯示 / 隱藏工具
+- Windows App 獨立分類
+- Repository 未確認 GitHub Pages 的項目，先連到 GitHub Repository，避免假設網址
 
-## Web 工具
-- EMS Photo
-- 地下水採樣助手
-- 微洗井助手
-- 河川採樣助手
-- PM10 一小時助手
-- PM10 24 小時助手
-- 噪音 / 振動助手
-- 噪音 24 小時資料助手
+## 本版收錄（依使用者提供的 GitHub Repository 畫面）
+- groundwater-sampling
+- environmental-field-assistant
+- EMS-Manager
+- noise-vibration-form-assistant
+- river-sampling
+- EMS-AI-Forms
 - EMS-Air
-- 噪音管理系統（目前網址待補）
+- work-schedule-assistant
+- noise-vibration
+- gw-lowflow-assistant
+- PM10-Assistant-1HR
+- EMS-Dashboard
+- PM10-Assistant-Pro
+- noise-hourly-generator
+- GroundMap-Pro
+- groundwater-survey
+- desktop-tutorial
+- EMS-Photo
 
-## Windows 工具
+另列 Windows App：
 - GroundMap Pro
 - 放流水小幫手
 
-## 注意
-噪音管理系統的 GitHub Pages 專案網址目前未確認，因此 v3.0.0 先顯示卡片但不硬填網址，避免連錯專案。
+## 部署
+把 index.html 與 tools.json 一起放到 environment-toolbox repository 根目錄後 Commit + Push。
 
 GitHub Pages:
 https://slow70429-tech.github.io/environment-toolbox/
