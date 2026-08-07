@@ -1,45 +1,28 @@
-# Environment Toolbox v4.0.0
+# Environment Toolbox v5.0.0 Stable
 
 更新日期：2026/08/07
 
-## 核心更新
-- 改為 tools.json 管理工具清單
-- 淺色模式
-- 快速搜尋 / Enter 或按鈕開啟第一個結果
-- ⭐ 常用收藏
+## 核心功能
+- 淺色模式為預設
+- 可切換深色模式
+- ⭐ 我的常用
 - 🕘 最近使用
-- 拖曳排序
+- 工具統計：全部 / Web / Windows / 收藏
+- 快速搜尋
+- Enter 或按鈕快速開啟第一個結果
+- 卡片拖曳排序
 - 手機長按拖曳
 - 顯示 / 隱藏工具
+- 分類收合
+- tools.json 管理工具清單
 - Windows App 獨立分類
-- Repository 未確認 GitHub Pages 的項目，先連到 GitHub Repository，避免假設網址
 
-## 本版收錄（依使用者提供的 GitHub Repository 畫面）
-- groundwater-sampling
-- environmental-field-assistant
-- EMS-Manager
-- noise-vibration-form-assistant
-- river-sampling
-- EMS-AI-Forms
-- EMS-Air
-- work-schedule-assistant
-- noise-vibration
-- gw-lowflow-assistant
-- PM10-Assistant-1HR
-- EMS-Dashboard
-- PM10-Assistant-Pro
-- noise-hourly-generator
-- GroundMap-Pro
-- groundwater-survey
-- desktop-tutorial
-- EMS-Photo
-
-另列 Windows App：
-- GroundMap Pro
-- 放流水小幫手
+## 已知更新
+- EMS Photo 版本更新為 v2.0.0
+- Work Schedule Assistant 使用正式 GitHub Pages 入口
 
 ## 部署
-把 index.html 與 tools.json 一起放到 environment-toolbox repository 根目錄後 Commit + Push。
+請將 index.html 與 tools.json 一起放到 environment-toolbox repository 根目錄後 Commit + Push。
 
 GitHub Pages:
 https://slow70429-tech.github.io/environment-toolbox/

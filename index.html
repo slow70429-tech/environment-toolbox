@@ -4,62 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8fb">
-<title>Environment Toolbox v4.0.0</title>
+<title>Environment Toolbox v5.0.0 Stable</title>
 <style>
 :root{
-  --bg:#f7f8fb;--surface:#fff;--surface2:#f2f5f8;--text:#1f2937;--muted:#667085;
+  --bg:#f7f8fb;--surface:#ffffff;--surface2:#f2f5f8;--text:#1f2937;--muted:#667085;
   --line:#dfe5ec;--accent:#1976d2;--accentSoft:#eaf3ff;--shadow:0 5px 18px rgba(31,41,55,.07);
 }
+[data-theme="dark"]{
+  --bg:#0b1220;--surface:#111827;--surface2:#172033;--text:#f8fafc;--muted:#94a3b8;
+  --line:#2b3a52;--accent:#38bdf8;--accentSoft:#0f2436;--shadow:0 5px 18px rgba(0,0,0,.22);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif}
-.wrap{max-width:1200px;margin:auto;padding:22px 16px 50px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif;
+  transition:background .18s,color .18s
+}
+.wrap{max-width:1220px;margin:auto;padding:22px 16px 50px}
 .top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(27px,4vw,38px)}
-.sub{color:var(--muted);margin-top:5px;font-size:14px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.sub{color:var(--muted);margin-top:6px;font-size:14px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 button,input{font:inherit}
-button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer}
-button:hover{background:#fbfdff;border-color:#bec9d6}
-.search{margin:18px 0 12px;display:grid;grid-template-columns:1fr auto;gap:8px}
-.search input{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;outline:none}
-.search input:focus{border-color:#8bbcf0;box-shadow:0 0 0 3px #e8f2ff}
-.tip{border:1px solid #d6e7fb;background:#f7fbff;color:#486581;border-radius:12px;padding:10px 12px;font-size:14px}
-.panel{display:none;margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+button{
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:10px 13px;cursor:pointer
+}
+button:hover{border-color:#9bb4cf}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px
+}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  padding:13px 14px;box-shadow:var(--shadow)
+}
+.stat .label{font-size:12px;color:var(--muted)}
+.stat .value{font-size:24px;font-weight:800;margin-top:3px}
+.search{margin:18px 0 10px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.search input{
+  width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:14px;padding:13px 14px;outline:none
+}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.tip{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:12px;padding:10px 12px;font-size:14px
+}
+.panel{
+  display:none;margin-top:14px;border:1px solid var(--line);background:var(--surface);
+  border-radius:16px;padding:14px;box-shadow:var(--shadow)
+}
 body.manage .panel{display:block}
 .manage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.manage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:9px 11px}
+.manage-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:9px 11px
+}
 .manage-row label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .manage-row input{width:18px;height:18px}
 .section{margin-top:26px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.section-head h2{margin:0;font-size:19px}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px
+}
+.section-title-btn{
+  display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:0;
+  font-size:19px;font-weight:800;box-shadow:none
+}
+.section-title-btn:hover{background:transparent}
+.chev{font-size:14px;color:var(--muted);width:18px}
 .count{font-size:12px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{border:1px solid var(--line);background:var(--surface);border-radius:17px;min-height:142px;padding:15px;box-shadow:var(--shadow);cursor:grab;user-select:none;touch-action:pan-y;transition:.14s ease}
-.card:hover{transform:translateY(-2px);border-color:#c3ceda}
+.card{
+  border:1px solid var(--line);background:var(--surface);border-radius:17px;min-height:145px;
+  padding:15px;box-shadow:var(--shadow);cursor:grab;user-select:none;touch-action:pan-y;transition:.14s ease
+}
+.card:hover{transform:translateY(-2px)}
 .card.dragging{opacity:.42;transform:scale(.98)}
 .card.drop-before{box-shadow:inset 4px 0 0 var(--accent),var(--shadow)}
 .card a{color:inherit;text-decoration:none;height:100%;display:flex;flex-direction:column;gap:8px}
 .head{display:flex;justify-content:space-between;align-items:center}
-.icon{width:42px;height:42px;border-radius:13px;background:var(--accentSoft);display:grid;place-items:center;font-size:24px}
+.icon{
+  width:42px;height:42px;border-radius:13px;background:var(--accentSoft);
+  display:grid;place-items:center;font-size:24px
+}
 .tools{display:flex;align-items:center;gap:6px}
 .star{border:0;background:transparent;padding:2px 4px;font-size:19px;box-shadow:none}
-.handle{color:#98a2b3;font-size:18px;letter-spacing:-2px}
-.name{font-weight:750;font-size:17px;line-height:1.25}
+.handle{color:var(--muted);font-size:18px;letter-spacing:-2px}
+.name{font-weight:800;font-size:17px;line-height:1.25}
 .desc{font-size:13px;line-height:1.45;color:var(--muted)}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.badge{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px 8px;font-size:11px;color:#5f6c7b}
+.badge{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--muted)}
 .badge.web{background:#eefaf3;border-color:#c8e8d7;color:#136c3f}
+[data-theme="dark"] .badge.web{background:#0e2d21;border-color:#23553d;color:#7ee2ad}
 .badge.repo{background:#f5f3ff;border-color:#ded7fb;color:#5b4aa2}
+[data-theme="dark"] .badge.repo{background:#241f3e;border-color:#4f4674;color:#c6bdf5}
 .badge.win{background:#fff8e8;border-color:#f0ddb3;color:#805400}
+[data-theme="dark"] .badge.win{background:#342813;border-color:#665126;color:#e8c56e}
 .badge.fav{background:#fff8df;border-color:#f2df98;color:#856404}
-.notice{margin-top:auto;border:1px solid #f0ddb3;background:#fff9eb;color:#805400;border-radius:10px;padding:8px;font-size:12px}
-.empty{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:13px;background:#fbfcfd}
-.hidden{display:none!important}
-.toast{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:9px 13px;border-radius:999px;font-size:12px;z-index:50}
+[data-theme="dark"] .badge.fav{background:#322b12;border-color:#66591f;color:#efd873}
+.notice{
+  margin-top:auto;border:1px solid #f0ddb3;background:#fff9eb;color:#805400;
+  border-radius:10px;padding:8px;font-size:12px
+}
+[data-theme="dark"] .notice{background:#2d2414;border-color:#5d4a22;color:#e7c269}
+.empty{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:13px;background:var(--surface)}
+.collapsed{display:none}
+.toast{
+  display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  background:#1f2937;color:#fff;padding:9px 13px;border-radius:999px;font-size:12px;z-index:50
+}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid,.manage-grid{grid-template-columns:1fr}.actions{width:100%}.actions button{flex:1}.search{grid-template-columns:1fr}.wrap{padding:14px 12px 38px}}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .grid,.manage-grid,.hero-stats{grid-template-columns:1fr}
+  .actions{width:100%}.actions button{flex:1}
+  .search{grid-template-columns:1fr}.wrap{padding:14px 12px 38px}
+}
 </style>
 </head>
 <body>
@@ -67,19 +132,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
   <div class="top">
     <div>
       <h1>🧰 Environment Toolbox</h1>
-      <div class="sub">環境監測作業平台 · v4.0.0 · 2026/08/07</div>
+      <div class="sub">環境監測作業平台 · v5.0.0 Stable · 2026/08/07</div>
     </div>
     <div class="actions">
+      <button id="themeBtn">🌙 深色</button>
       <button id="manageBtn">⚙ 管理</button>
       <button id="resetBtn">↺ 重設個人設定</button>
     </div>
   </div>
 
+  <div class="hero-stats">
+    <div class="stat"><div class="label">全部工具</div><div class="value" id="statAll">0</div></div>
+    <div class="stat"><div class="label">Web</div><div class="value" id="statWeb">0</div></div>
+    <div class="stat"><div class="label">Windows</div><div class="value" id="statWin">0</div></div>
+    <div class="stat"><div class="label">⭐ 常用</div><div class="value" id="statFav">0</div></div>
+  </div>
+
   <div class="search">
     <input id="search" type="search" placeholder="快速啟動：輸入 PM10、地下水、照片、噪音…">
-    <button id="launchBtn">🚀 開啟第一個結果</button>
+    <button id="launchBtn" class="primary">🚀 開啟第一個結果</button>
   </div>
-  <div class="tip">💡 可拖曳排序、⭐ 收藏、隱藏工具；手機長按卡片約 0.45 秒後拖曳。設定只存在你的瀏覽器，不會改到 GitHub 專案。</div>
+
+  <div class="tip">💡 直接按 ☆ 可加入常用；卡片可拖曳排序；手機長按約 0.45 秒拖曳。分類可收合，管理模式可隱藏工具。</div>
 
   <div class="panel">
     <strong>顯示 / 隱藏工具</strong>
@@ -87,26 +161,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
   </div>
 
   <section class="section">
-    <div class="section-head"><h2>⭐ 常用</h2><span class="count" id="favCount"></span></div>
+    <div class="section-head">
+      <button class="section-title-btn" data-collapse="favorites"><span class="chev">▼</span>⭐ 我的常用</button>
+      <span class="count" id="favCount"></span>
+    </div>
     <div id="favorites"></div>
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>🕘 最近使用</h2><span class="count">最多 4 個</span></div>
+    <div class="section-head">
+      <button class="section-title-btn" data-collapse="recent"><span class="chev">▼</span>🕘 最近使用</button>
+      <span class="count">最多 4 個</span>
+    </div>
     <div id="recent"></div>
   </section>
 
   <div id="sections"></div>
-  <footer>Environment Toolbox v4.0.0 · tools.json 管理</footer>
+
+  <footer>Environment Toolbox v5.0.0 Stable · tools.json 管理</footer>
 </div>
 <div class="toast" id="toast">已進入拖曳模式</div>
 
 <script>
-const FALLBACK_TOOLS = [{"id": "ems-photo", "name": "EMS Photo", "icon": "📷", "category": "現場助手", "description": "照片日期標註與批次處理", "type": "web", "url": "https://slow70429-tech.github.io/EMS-Photo/", "repo": "EMS-Photo", "version": "v1.x", "favorite": true, "hidden": false}, {"id": "environmental-field-assistant", "name": "Environmental Field Assistant", "icon": "🧰", "category": "現場助手", "description": "環境監測現場輔助工具", "type": "repo", "url": "https://github.com/slow70429-tech/environmental-field-assistant", "repo": "environmental-field-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "noise-vibration-form-assistant", "name": "Noise Vibration Form Assistant", "icon": "📝", "category": "現場助手", "description": "噪音振動表單助手", "type": "repo", "url": "https://github.com/slow70429-tech/noise-vibration-form-assistant", "repo": "noise-vibration-form-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "groundwater-sampling", "name": "地下水採樣助手", "icon": "💧", "category": "採樣助手", "description": "地下水採樣、洗井與現場計算", "type": "web", "url": "https://slow70429-tech.github.io/groundwater-sampling/", "repo": "groundwater-sampling", "version": "v3.x", "favorite": true, "hidden": false}, {"id": "gw-lowflow-assistant", "name": "微洗井助手", "icon": "🚰", "category": "採樣助手", "description": "低流量洗井與穩定判定", "type": "web", "url": "https://slow70429-tech.github.io/gw-lowflow-assistant/", "repo": "gw-lowflow-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "river-sampling", "name": "河川採樣助手", "icon": "🌊", "category": "採樣助手", "description": "河川採樣位置與深度輔助", "type": "web", "url": "https://slow70429-tech.github.io/river-sampling/", "repo": "river-sampling", "version": "v7.x", "favorite": true, "hidden": false}, {"id": "groundwater-survey", "name": "地下水背景調查助手", "icon": "🧭", "category": "採樣助手", "description": "地下水背景調查工具", "type": "repo", "url": "https://github.com/slow70429-tech/groundwater-survey", "repo": "groundwater-survey", "version": "", "favorite": false, "hidden": false}, {"id": "pm10-1hr", "name": "PM10 一小時助手", "icon": "🌫️", "category": "空氣監測", "description": "一小時 PM10 與天氣資料工具", "type": "web", "url": "https://slow70429-tech.github.io/PM10-Assistant-1HR/", "repo": "PM10-Assistant-1HR", "version": "", "favorite": true, "hidden": false}, {"id": "pm10-pro", "name": "PM10 24 小時助手", "icon": "🌤️", "category": "空氣監測", "description": "24 小時 PM10 與逐時氣象資料", "type": "web", "url": "https://slow70429-tech.github.io/PM10-Assistant-Pro/", "repo": "PM10-Assistant-Pro", "version": "", "favorite": false, "hidden": false}, {"id": "noise-vibration", "name": "噪音 / 振動助手", "icon": "🔊", "category": "噪音振動", "description": "噪音與振動現場工具", "type": "web", "url": "https://slow70429-tech.github.io/noise-vibration/", "repo": "noise-vibration", "version": "", "favorite": false, "hidden": false}, {"id": "noise-hourly-generator", "name": "噪音 24 小時資料助手", "icon": "📈", "category": "噪音振動", "description": "噪音逐秒與每小時資料產生", "type": "web", "url": "https://slow70429-tech.github.io/noise-hourly-generator/", "repo": "noise-hourly-generator", "version": "", "favorite": false, "hidden": false}, {"id": "ems-manager", "name": "EMS Manager", "icon": "📋", "category": "管理系統", "description": "環境監測管理系統", "type": "repo", "url": "https://github.com/slow70429-tech/EMS-Manager", "repo": "EMS-Manager", "version": "", "favorite": false, "hidden": false}, {"id": "ems-air", "name": "EMS-Air", "icon": "🧪", "category": "管理系統", "description": "空氣監測儀器管理", "type": "web", "url": "https://slow70429-tech.github.io/EMS-Air/", "repo": "EMS-Air", "version": "", "favorite": true, "hidden": false}, {"id": "work-schedule-assistant", "name": "Work Schedule Assistant", "icon": "🗓️", "category": "管理系統", "description": "工作排程助手", "type": "repo", "url": "https://github.com/slow70429-tech/work-schedule-assistant", "repo": "work-schedule-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "ems-dashboard", "name": "EMS Dashboard", "icon": "📊", "category": "管理系統", "description": "EMS 儀表板", "type": "repo", "url": "https://github.com/slow70429-tech/EMS-Dashboard", "repo": "EMS-Dashboard", "version": "", "favorite": false, "hidden": true}, {"id": "ems-ai-forms", "name": "EMS AI Forms", "icon": "🤖", "category": "AI 工具", "description": "AI 表單工具", "type": "repo", "url": "https://github.com/slow70429-tech/EMS-AI-Forms", "repo": "EMS-AI-Forms", "version": "", "favorite": false, "hidden": false}, {"id": "desktop-tutorial", "name": "Desktop Tutorial", "icon": "📚", "category": "教學", "description": "桌面版教學專案", "type": "repo", "url": "https://github.com/slow70429-tech/desktop-tutorial", "repo": "desktop-tutorial", "version": "", "favorite": false, "hidden": true}, {"id": "groundmap-pro", "name": "GroundMap Pro", "icon": "🗺️", "category": "Windows 工具", "description": "Windows 桌面版地圖 / 地下水調查工具", "type": "windows", "url": "", "repo": "GroundMap-Pro", "version": "v1.0.0", "favorite": false, "hidden": false}, {"id": "effluent-helper", "name": "放流水小幫手", "icon": "🚿", "category": "Windows 工具", "description": "Windows 桌面版放流水現場工具", "type": "windows", "url": "", "repo": "", "version": "", "favorite": false, "hidden": false}];
+const FALLBACK_TOOLS = [{"id": "ems-photo", "name": "EMS Photo", "icon": "📷", "category": "現場助手", "description": "照片日期標註與批次處理", "type": "web", "url": "https://slow70429-tech.github.io/EMS-Photo/", "repo": "EMS-Photo", "version": "v2.0.0", "favorite": true, "hidden": false}, {"id": "environmental-field-assistant", "name": "Environmental Field Assistant", "icon": "🧰", "category": "現場助手", "description": "環境監測現場輔助工具", "type": "auto", "url": "", "repo": "environmental-field-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "noise-vibration-form-assistant", "name": "Noise Vibration Form Assistant", "icon": "📝", "category": "現場助手", "description": "噪音振動表單助手", "type": "auto", "url": "", "repo": "noise-vibration-form-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "groundwater-sampling", "name": "地下水採樣助手", "icon": "💧", "category": "採樣助手", "description": "地下水採樣、洗井與現場計算", "type": "web", "url": "https://slow70429-tech.github.io/groundwater-sampling/", "repo": "groundwater-sampling", "version": "v3.x", "favorite": true, "hidden": false}, {"id": "gw-lowflow-assistant", "name": "微洗井助手", "icon": "🚰", "category": "採樣助手", "description": "低流量洗井與穩定判定", "type": "web", "url": "https://slow70429-tech.github.io/gw-lowflow-assistant/", "repo": "gw-lowflow-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "river-sampling", "name": "河川採樣助手", "icon": "🌊", "category": "採樣助手", "description": "河川採樣位置與深度輔助", "type": "web", "url": "https://slow70429-tech.github.io/river-sampling/", "repo": "river-sampling", "version": "v7.x", "favorite": true, "hidden": false}, {"id": "groundwater-survey", "name": "地下水背景調查助手", "icon": "🧭", "category": "採樣助手", "description": "地下水背景調查工具", "type": "auto", "url": "", "repo": "groundwater-survey", "version": "", "favorite": false, "hidden": false}, {"id": "pm10-1hr", "name": "PM10 一小時助手", "icon": "🌫️", "category": "空氣監測", "description": "一小時 PM10 與天氣資料工具", "type": "web", "url": "https://slow70429-tech.github.io/PM10-Assistant-1HR/", "repo": "PM10-Assistant-1HR", "version": "", "favorite": true, "hidden": false}, {"id": "pm10-pro", "name": "PM10 24 小時助手", "icon": "🌤️", "category": "空氣監測", "description": "24 小時 PM10 與逐時氣象資料", "type": "web", "url": "https://slow70429-tech.github.io/PM10-Assistant-Pro/", "repo": "PM10-Assistant-Pro", "version": "", "favorite": false, "hidden": false}, {"id": "noise-vibration", "name": "噪音 / 振動助手", "icon": "🔊", "category": "噪音振動", "description": "噪音與振動現場工具", "type": "web", "url": "https://slow70429-tech.github.io/noise-vibration/", "repo": "noise-vibration", "version": "", "favorite": false, "hidden": false}, {"id": "noise-hourly-generator", "name": "噪音 24 小時資料助手", "icon": "📈", "category": "噪音振動", "description": "噪音逐秒與每小時資料產生", "type": "web", "url": "https://slow70429-tech.github.io/noise-hourly-generator/", "repo": "noise-hourly-generator", "version": "", "favorite": false, "hidden": false}, {"id": "ems-manager", "name": "EMS Manager", "icon": "📋", "category": "管理系統", "description": "環境監測管理系統", "type": "auto", "url": "", "repo": "EMS-Manager", "version": "", "favorite": false, "hidden": false}, {"id": "ems-air", "name": "EMS-Air", "icon": "🧪", "category": "管理系統", "description": "空氣監測儀器管理", "type": "web", "url": "https://slow70429-tech.github.io/EMS-Air/", "repo": "EMS-Air", "version": "", "favorite": true, "hidden": false}, {"id": "work-schedule-assistant", "name": "Work Schedule Assistant", "icon": "🗓️", "category": "管理系統", "description": "工作排程助手", "type": "web", "url": "https://slow70429-tech.github.io/work-schedule-assistant/", "repo": "work-schedule-assistant", "version": "", "favorite": false, "hidden": false}, {"id": "ems-dashboard", "name": "EMS Dashboard", "icon": "📊", "category": "管理系統", "description": "EMS 儀表板", "type": "auto", "url": "", "repo": "EMS-Dashboard", "version": "", "favorite": false, "hidden": true}, {"id": "ems-ai-forms", "name": "EMS AI Forms", "icon": "🤖", "category": "AI 工具", "description": "AI 表單工具", "type": "auto", "url": "", "repo": "EMS-AI-Forms", "version": "", "favorite": false, "hidden": false}, {"id": "desktop-tutorial", "name": "Desktop Tutorial", "icon": "📚", "category": "教學", "description": "桌面版教學專案", "type": "auto", "url": "", "repo": "desktop-tutorial", "version": "", "favorite": false, "hidden": true}, {"id": "groundmap-pro", "name": "GroundMap Pro", "icon": "🗺️", "category": "Windows 工具", "description": "Windows 桌面版地圖 / 地下水調查工具", "type": "windows", "url": "", "repo": "GroundMap-Pro", "version": "v1.0.0", "favorite": false, "hidden": false}, {"id": "effluent-helper", "name": "放流水小幫手", "icon": "🚿", "category": "Windows 工具", "description": "Windows 桌面版放流水現場工具", "type": "windows", "url": "", "repo": "", "version": "", "favorite": false, "hidden": false}];
 const CATS=["現場助手","採樣助手","空氣監測","噪音振動","管理系統","AI 工具","Windows 工具","教學"];
-const ORDER_KEY="envtb.v400.order", HIDDEN_KEY="envtb.v400.hidden", FAV_KEY="envtb.v400.fav", RECENT_KEY="envtb.v400.recent";
+const ORDER_KEY="envtb.v500.order", HIDDEN_KEY="envtb.v500.hidden", FAV_KEY="envtb.v500.fav",
+      RECENT_KEY="envtb.v500.recent", THEME_KEY="envtb.v500.theme", COLLAPSE_KEY="envtb.v500.collapse";
 
-let TOOLS=[], order=[], hidden=new Set(), favorites=new Set(), recent=[], q="", manage=false, dragId=null, touchDrag=null;
+let TOOLS=[],order=[],hidden=new Set(),favorites=new Set(),recent=[],collapsed=new Set(),q="",manage=false,dragId=null,touchDrag=null;
 
 async function loadTools(){
   try{
@@ -114,32 +196,32 @@ async function loadTools(){
     if(!r.ok) throw new Error();
     TOOLS=await r.json();
   }catch(e){TOOLS=FALLBACK_TOOLS}
-  initState(); render();
+  initState();render();
 }
 function initState(){
   const ids=TOOLS.map(x=>x.id);
-  try{
-    const s=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
-    order=s.filter(x=>ids.includes(x));
-  }catch(e){order=[]}
+  try{const s=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");order=s.filter(x=>ids.includes(x))}catch(e){order=[]}
   ids.forEach(id=>{if(!order.includes(id))order.push(id)});
 
-  try{hidden=new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]"))}
-  catch(e){hidden=new Set(TOOLS.filter(x=>x.hidden).map(x=>x.id))}
-  if(localStorage.getItem(HIDDEN_KEY)===null) hidden=new Set(TOOLS.filter(x=>x.hidden).map(x=>x.id));
+  try{hidden=new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]"))}catch(e){hidden=new Set()}
+  if(localStorage.getItem(HIDDEN_KEY)===null)hidden=new Set(TOOLS.filter(x=>x.hidden).map(x=>x.id));
 
-  try{favorites=new Set(JSON.parse(localStorage.getItem(FAV_KEY)||"[]"))}
-  catch(e){favorites=new Set(TOOLS.filter(x=>x.favorite).map(x=>x.id))}
-  if(localStorage.getItem(FAV_KEY)===null) favorites=new Set(TOOLS.filter(x=>x.favorite).map(x=>x.id));
+  try{favorites=new Set(JSON.parse(localStorage.getItem(FAV_KEY)||"[]"))}catch(e){favorites=new Set()}
+  if(localStorage.getItem(FAV_KEY)===null)favorites=new Set(TOOLS.filter(x=>x.favorite).map(x=>x.id));
 
-  try{recent=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]").filter(x=>ids.includes(x)).slice(0,4)}
-  catch(e){recent=[]}
+  try{recent=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]").filter(x=>ids.includes(x)).slice(0,4)}catch(e){recent=[]}
+  try{collapsed=new Set(JSON.parse(localStorage.getItem(COLLAPSE_KEY)||"[]"))}catch(e){collapsed=new Set()}
+
+  const theme=localStorage.getItem(THEME_KEY)||"light";
+  document.documentElement.dataset.theme=theme;
+  updateThemeButton();
 }
 function save(){
   localStorage.setItem(ORDER_KEY,JSON.stringify(order));
   localStorage.setItem(HIDDEN_KEY,JSON.stringify([...hidden]));
   localStorage.setItem(FAV_KEY,JSON.stringify([...favorites]));
   localStorage.setItem(RECENT_KEY,JSON.stringify(recent));
+  localStorage.setItem(COLLAPSE_KEY,JSON.stringify([...collapsed]));
 }
 function byId(id){return TOOLS.find(x=>x.id===id)}
 function match(t){
@@ -148,57 +230,48 @@ function match(t){
   return [t.name,t.category,t.description,t.repo,t.version].join(" ").toLowerCase().includes(s)
 }
 function typeBadge(t){
-  if(t.type==="web") return '<span class="badge web">Web</span>';
-  if(t.type==="windows") return '<span class="badge win">Windows App</span>';
+  if(t.type==="web")return '<span class="badge web">Web</span>';
+  if(t.type==="windows")return '<span class="badge win">Windows App</span>';
   return '<span class="badge repo">Repository</span>';
 }
-function addRecent(id){
-  recent=recent.filter(x=>x!==id); recent.unshift(id); recent=recent.slice(0,4); save(); renderRecent();
-}
-function toggleFav(id){
-  favorites.has(id)?favorites.delete(id):favorites.add(id); save(); render();
-}
+function addRecent(id){recent=recent.filter(x=>x!==id);recent.unshift(id);recent=recent.slice(0,4);save();renderRecent()}
+function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);save();render()}
 function makeCard(t,drag=true){
-  const card=document.createElement("div");
-  card.className="card"; card.dataset.id=t.id;
-  card.draggable=drag && t.type!=="windows";
+  const card=document.createElement("div");card.className="card";card.dataset.id=t.id;card.draggable=drag&&t.type!=="windows";
   const body=`<div class="head"><div class="icon">${t.icon}</div><div class="tools">
-    <button class="star" type="button" data-star="${t.id}" title="收藏">${favorites.has(t.id)?"⭐":"☆"}</button>
+    <button class="star" type="button" title="加入/取消常用">${favorites.has(t.id)?"⭐":"☆"}</button>
     <span class="handle">⠿</span></div></div>
     <div class="name">${t.name}</div>
     <div class="desc">${t.description}</div>
     <div class="meta">${typeBadge(t)}${t.version?`<span class="badge">${t.version}</span>`:""}${favorites.has(t.id)?'<span class="badge fav">常用</span>':""}</div>`;
 
   if(t.url){
-    const a=document.createElement("a"); a.href=t.url; a.target="_blank"; a.rel="noopener"; a.innerHTML=body;
-    a.addEventListener("click",e=>{
-      if(e.target.closest(".star")){e.preventDefault();return}
-      addRecent(t.id);
-    });
-    card.appendChild(a);
+    const a=document.createElement("a");a.href=t.url;a.target="_blank";a.rel="noopener";a.innerHTML=body;
+    a.addEventListener("click",e=>{if(e.target.closest(".star")){e.preventDefault();return}addRecent(t.id)});
+    card.appendChild(a)
   }else{
-    card.innerHTML=body+`<div class="notice">此項是 Windows 本機程式，GitHub Pages 不能直接啟動 EXE。</div>`;
-    card.style.cursor="default";
-    const h=card.querySelector(".handle"); if(h)h.style.visibility="hidden";
+    card.innerHTML=body+`<div class="notice">${t.type==="windows"?"Windows 本機程式，GitHub Pages 無法直接啟動 EXE。":"目前沒有設定可開啟網址。"}</div>`;
+    card.style.cursor="default";const h=card.querySelector(".handle");if(h)h.style.visibility="hidden"
   }
   card.querySelector(".star").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleFav(t.id)});
-  if(drag && t.type!=="windows"){wireMouse(card);wireTouch(card)}
+  if(drag&&t.type!=="windows"){wireMouse(card);wireTouch(card)}
   return card
 }
 function renderGrid(target,list,drag=false){
   target.innerHTML="";
   if(!list.length){target.innerHTML='<div class="empty">目前沒有項目。</div>';return}
-  const grid=document.createElement("div");grid.className="grid";
-  list.forEach(t=>grid.appendChild(makeCard(t,drag)));target.appendChild(grid);
+  const g=document.createElement("div");g.className="grid";list.forEach(t=>g.appendChild(makeCard(t,drag)));target.appendChild(g)
 }
 function renderFav(){
   const list=order.map(byId).filter(t=>t&&favorites.has(t.id)&&!hidden.has(t.id)&&match(t));
   renderGrid(document.getElementById("favorites"),list,false);
   document.getElementById("favCount").textContent=`${list.length} 個`;
+  document.getElementById("favorites").classList.toggle("collapsed",collapsed.has("favorites"));
 }
 function renderRecent(){
   const list=recent.map(byId).filter(t=>t&&!hidden.has(t.id)&&match(t));
   renderGrid(document.getElementById("recent"),list,false);
+  document.getElementById("recent").classList.toggle("collapsed",collapsed.has("recent"));
 }
 function renderManage(){
   const root=document.getElementById("manageGrid");root.innerHTML="";
@@ -212,20 +285,43 @@ function renderManage(){
   }))
 }
 function renderSections(){
-  const root=document.getElementById("sections");root.innerHTML="";
-  const ordered=order.map(byId).filter(Boolean);
+  const root=document.getElementById("sections");root.innerHTML="";const ordered=order.map(byId).filter(Boolean);
   CATS.forEach(cat=>{
-    const list=ordered.filter(t=>t.category===cat&&match(t)&&(manage||!hidden.has(t.id)));
-    if(!list.length)return;
+    const list=ordered.filter(t=>t.category===cat&&match(t)&&(manage||!hidden.has(t.id)));if(!list.length)return;
+    const key="cat:"+cat;
     const sec=document.createElement("section");sec.className="section";
-    sec.innerHTML=`<div class="section-head"><h2>${cat}</h2><span class="count">${list.length} 個</span></div>`;
-    const holder=document.createElement("div");renderGrid(holder,list,true);sec.appendChild(holder);root.appendChild(sec)
+    sec.innerHTML=`<div class="section-head">
+      <button class="section-title-btn" data-collapse="${key}"><span class="chev">${collapsed.has(key)?"▶":"▼"}</span>${cat}</button>
+      <span class="count">${list.length} 個</span></div>`;
+    const holder=document.createElement("div");holder.id="holder-"+cat.replace(/\s/g,"-");renderGrid(holder,list,true);
+    if(collapsed.has(key))holder.classList.add("collapsed");
+    sec.appendChild(holder);root.appendChild(sec)
+  });
+  root.querySelectorAll("[data-collapse]").forEach(btn=>btn.addEventListener("click",()=>toggleCollapse(btn.dataset.collapse)))
+}
+function renderStats(){
+  const visible=TOOLS.filter(t=>!hidden.has(t.id));
+  document.getElementById("statAll").textContent=visible.length;
+  document.getElementById("statWeb").textContent=visible.filter(t=>t.type==="web").length;
+  document.getElementById("statWin").textContent=visible.filter(t=>t.type==="windows").length;
+  document.getElementById("statFav").textContent=visible.filter(t=>favorites.has(t.id)).length;
+}
+function render(){renderManage();renderFav();renderRecent();renderSections();renderStats();wireTopCollapseButtons()}
+function wireTopCollapseButtons(){
+  document.querySelectorAll(".section-title-btn[data-collapse]").forEach(btn=>{
+    if(btn.dataset.bound)return;
+    btn.dataset.bound="1";
+    const key=btn.dataset.collapse;
+    const chev=btn.querySelector(".chev");
+    if(chev)chev.textContent=collapsed.has(key)?"▶":"▼";
+    btn.addEventListener("click",()=>toggleCollapse(key))
   })
 }
-function render(){renderManage();renderFav();renderRecent();renderSections()}
+function toggleCollapse(key){
+  collapsed.has(key)?collapsed.delete(key):collapsed.add(key);save();render()
+}
 function moveBefore(src,target){
-  if(!src||!target||src===target)return;
-  const si=order.indexOf(src);if(si<0||order.indexOf(target)<0)return;
+  if(!src||!target||src===target)return;const si=order.indexOf(src);if(si<0||order.indexOf(target)<0)return;
   order.splice(si,1);order.splice(order.indexOf(target),0,src);save();render()
 }
 function clearMarks(){document.querySelectorAll(".card").forEach(x=>x.classList.remove("dragging","drop-before"))}
@@ -243,13 +339,9 @@ function wireTouch(card){
     card._hold={timer,x,y}
   });
   card.addEventListener("pointermove",e=>{
-    if(card._hold&&!touchDrag){
-      if(Math.hypot(e.clientX-card._hold.x,e.clientY-card._hold.y)>10){clearTimeout(card._hold.timer);card._hold=null} return
-    }
-    if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;
-    e.preventDefault();clearMarks();touchDrag.card.classList.add("dragging");
-    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");
-    if(t&&t.dataset.id&&t.dataset.id!==touchDrag.id)t.classList.add("drop-before")
+    if(card._hold&&!touchDrag){if(Math.hypot(e.clientX-card._hold.x,e.clientY-card._hold.y)>10){clearTimeout(card._hold.timer);card._hold=null}return}
+    if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;e.preventDefault();clearMarks();touchDrag.card.classList.add("dragging");
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");if(t&&t.dataset.id&&t.dataset.id!==touchDrag.id)t.classList.add("drop-before")
   },{passive:false});
   const finish=e=>{
     if(card._hold){clearTimeout(card._hold.timer);card._hold=null}
@@ -260,21 +352,32 @@ function wireTouch(card){
   card.addEventListener("pointerup",finish);card.addEventListener("pointercancel",finish)
 }
 function showToast(){const t=document.getElementById("toast");t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",1000)}
-function firstResult(){
-  return order.map(byId).find(t=>t&&match(t)&&!hidden.has(t.id)&&t.url)
+function firstResult(){return order.map(byId).find(t=>t&&match(t)&&!hidden.has(t.id)&&t.url)}
+function updateThemeButton(){
+  const dark=document.documentElement.dataset.theme==="dark";
+  document.getElementById("themeBtn").textContent=dark?"☀️ 淺色":"🌙 深色"
 }
+
 document.getElementById("search").addEventListener("input",e=>{q=e.target.value;render()});
 document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("launchBtn").click()});
 document.getElementById("launchBtn").addEventListener("click",()=>{
-  const t=firstResult();if(!t){alert("沒有可開啟的結果");return}addRecent(t.id);window.open(t.url,"_blank","noopener")
+  const t=firstResult();if(!t){alert("沒有可開啟的結果");return}
+  addRecent(t.id);window.open(t.url,"_blank","noopener")
 });
 document.getElementById("manageBtn").addEventListener("click",()=>{
-  manage=!manage;document.body.classList.toggle("manage",manage);document.getElementById("manageBtn").textContent=manage?"✓ 完成管理":"⚙ 管理";render()
+  manage=!manage;document.body.classList.toggle("manage",manage);
+  document.getElementById("manageBtn").textContent=manage?"✓ 完成管理":"⚙ 管理";render()
+});
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=next;localStorage.setItem(THEME_KEY,next);updateThemeButton()
 });
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  if(!confirm("要清除拖曳排序、收藏、隱藏與最近使用嗎？"))return;
-  [ORDER_KEY,HIDDEN_KEY,FAV_KEY,RECENT_KEY].forEach(k=>localStorage.removeItem(k));initState();render()
+  if(!confirm("要清除拖曳排序、收藏、隱藏、最近使用與分類收合設定嗎？"))return;
+  [ORDER_KEY,HIDDEN_KEY,FAV_KEY,RECENT_KEY,COLLAPSE_KEY].forEach(k=>localStorage.removeItem(k));
+  initState();render()
 });
+
 loadTools();
 </script>
 </body>
