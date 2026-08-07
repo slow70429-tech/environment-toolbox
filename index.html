@@ -3,252 +3,339 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <title>Environment Toolbox v2.0.0</title>
+  <meta name="theme-color" content="#0b1220">
+  <title>Environment Toolbox v2.0.1</title>
   <style>
     :root{
-      --bg:#0b1220; --panel:#111827; --card:#172033; --card2:#1e293b;
-      --text:#f8fafc; --muted:#94a3b8; --line:#2b3a52; --accent:#38bdf8;
+      --bg:#0b1220;--panel:#111827;--card:#172033;--card2:#1e293b;
+      --text:#f8fafc;--muted:#94a3b8;--line:#2b3a52;--accent:#38bdf8;
     }
     *{box-sizing:border-box}
     body{
-      margin:0;background:linear-gradient(180deg,#08111f 0%,#0b1220 100%);
-      color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif;
-      min-height:100vh
+      margin:0;min-height:100vh;color:var(--text);
+      background:linear-gradient(180deg,#08111f 0%,#0b1220 100%);
+      font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",Arial,sans-serif;
     }
-    .wrap{max-width:1200px;margin:auto;padding:20px 16px 50px}
-    .topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
-    .brand h1{margin:0;font-size:clamp(24px,4vw,36px)}
-    .brand .sub{color:var(--muted);margin-top:5px;font-size:14px}
-    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .wrap{max-width:1180px;margin:auto;padding:18px 14px 46px}
+    .top{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      flex-wrap:wrap;margin-bottom:14px
+    }
+    h1{font-size:clamp(24px,4vw,36px);margin:0}
+    .sub{color:var(--muted);font-size:14px;margin-top:5px}
+    .buttons{display:flex;gap:8px;flex-wrap:wrap}
     button,input{font:inherit}
-    button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer}
-    button:hover{border-color:#4b6487}
-    .search{width:100%;margin:8px 0 18px}
-    .search input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:13px 14px;outline:none}
+    button{
+      border:1px solid var(--line);background:var(--panel);color:var(--text);
+      border-radius:12px;padding:10px 13px;cursor:pointer
+    }
+    button:hover{border-color:#526987}
+    .search{margin-bottom:14px}
+    .search input{
+      width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+      border-radius:14px;padding:13px 14px;outline:none
+    }
     .search input:focus{border-color:var(--accent)}
-    .tip{background:#0f1b2d;border:1px solid var(--line);color:#cbd5e1;padding:10px 12px;border-radius:12px;margin-bottom:16px;font-size:14px}
-    .section-title{margin:24px 0 10px;font-size:17px;color:#e2e8f0;font-weight:700;display:flex;align-items:center;gap:8px}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .tool{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;min-height:126px;padding:15px;cursor:grab;user-select:none;transition:.15s ease;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
-    .tool:hover{transform:translateY(-1px);border-color:#476182}
-    .tool.dragging{opacity:.42;transform:scale(.98)}
-    .tool.drop-before{box-shadow:inset 4px 0 0 var(--accent)}
-    .tool a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:8px;flex:1}
-    .tool-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .tool-name{font-weight:750;font-size:17px;line-height:1.25}
-    .tool-icon{font-size:25px}
-    .tool-desc{font-size:13px;color:var(--muted);line-height:1.45}
-    .tool-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:auto}
-    .badge{display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);padding:3px 8px;font-size:11px;color:#cbd5e1;background:#0f172a}
-    .badge.new{color:#bae6fd;border-color:#075985;background:#082f49}
-    .badge.warn{color:#fde68a;border-color:#92400e;background:#451a03}
-    .drag-handle{color:#64748b;font-size:18px;letter-spacing:-2px}
-    .manage-box{display:none;background:#0f172a;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
-    body.manage .manage-box{display:block}
+    .tip{
+      border:1px solid var(--line);background:#0f1b2d;color:#cbd5e1;
+      border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:18px
+    }
+    .manage{
+      display:none;border:1px solid var(--line);background:#0f172a;
+      border-radius:16px;padding:14px;margin-bottom:18px
+    }
+    body.manage-mode .manage{display:block}
+    .manage-title{font-weight:700;margin-bottom:10px}
     .manage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .manage-row{border:1px solid var(--line);background:#111827;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .manage-row label{display:flex;gap:9px;align-items:center;cursor:pointer}
+    .manage-row{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      border:1px solid var(--line);background:#111827;border-radius:12px;padding:10px 12px
+    }
+    .manage-row label{display:flex;align-items:center;gap:9px;cursor:pointer}
     .manage-row input{width:18px;height:18px}
-    .footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
-    .empty{display:none;color:var(--muted);text-align:center;padding:30px 0}
-    .longpress{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#020617;border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:12px;color:#cbd5e1;display:none;z-index:20}
+    .section-title{font-size:17px;font-weight:700;margin:22px 0 10px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .tool{
+      border:1px solid var(--line);border-radius:16px;padding:15px;min-height:126px;
+      background:linear-gradient(180deg,var(--card2),var(--card));
+      user-select:none;cursor:grab;touch-action:pan-y;transition:.15s ease
+    }
+    .tool:hover{border-color:#49617f;transform:translateY(-1px)}
+    .tool.dragging{opacity:.4;transform:scale(.98)}
+    .tool.drop-before{box-shadow:inset 4px 0 0 var(--accent)}
+    .tool a{display:flex;flex-direction:column;gap:8px;height:100%;color:inherit;text-decoration:none}
+    .head{display:flex;justify-content:space-between;align-items:center}
+    .icon{font-size:25px}
+    .handle{font-size:18px;color:#64748b;letter-spacing:-2px}
+    .name{font-size:17px;font-weight:750;line-height:1.25}
+    .desc{font-size:13px;line-height:1.45;color:var(--muted)}
+    .meta{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;border:1px solid var(--line);background:#0f172a;color:#cbd5e1;
+      border-radius:999px;padding:3px 8px;font-size:11px
+    }
+    .badge.new{background:#082f49;border-color:#075985;color:#bae6fd}
+    .empty{display:none;color:var(--muted);text-align:center;padding:30px}
+    .toast{
+      display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+      border:1px solid var(--line);background:#020617;color:#cbd5e1;
+      border-radius:999px;padding:9px 13px;font-size:12px;z-index:20
+    }
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
     @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:520px){.grid{grid-template-columns:1fr}.manage-list{grid-template-columns:1fr}.wrap{padding:14px 12px 40px}.tool{min-height:112px}.actions{width:100%}.actions button{flex:1}}
+    @media(max-width:520px){
+      .grid,.manage-list{grid-template-columns:1fr}
+      .buttons{width:100%}.buttons button{flex:1}
+      .wrap{padding:14px 12px 38px}
+      .tool{min-height:112px}
+    }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <div class="brand">
+  <div class="top">
+    <div>
       <h1>🧰 Environment Toolbox</h1>
-      <div class="sub">環境監測工具箱 · v2.0.0 · 2026/08/07</div>
+      <div class="sub">環境監測工具箱 · v2.0.1 · 2026/08/07</div>
     </div>
-    <div class="actions">
+    <div class="buttons">
       <button id="manageBtn">⚙ 管理工具</button>
       <button id="resetBtn">↺ 重設排序</button>
     </div>
   </div>
 
   <div class="search">
-    <input id="searchInput" type="search" placeholder="搜尋工具，例如：PM10、地下水、照片…">
+    <input id="search" type="search" placeholder="搜尋：地下水、PM10、噪音、照片…">
   </div>
 
-  <div class="tip">💡 電腦：直接拖曳卡片排序。手機：長按卡片約 0.45 秒後拖曳。排序、隱藏狀態都會自動記住。</div>
+  <div class="tip">
+    💡 電腦可直接拖曳卡片排序；手機長按約 0.45 秒後拖曳。排序與隱藏設定會保留在這台裝置。
+  </div>
 
-  <div class="manage-box">
-    <div style="font-weight:700;margin-bottom:10px">顯示 / 隱藏工具</div>
+  <div class="manage">
+    <div class="manage-title">顯示 / 隱藏工具</div>
     <div class="manage-list" id="manageList"></div>
   </div>
 
   <div id="sections"></div>
   <div class="empty" id="empty">找不到符合的工具。</div>
-  <div class="footer">Environment Toolbox v2.0.0 · 排序與隱藏設定儲存在本機瀏覽器</div>
+
+  <footer>Environment Toolbox v2.0.1</footer>
 </div>
-<div class="longpress" id="longpressMsg">已進入拖曳模式</div>
+<div class="toast" id="toast">已進入拖曳模式</div>
 
 <script>
-const BASE = "https://slow70429-tech.github.io/";
-const DEFAULT_TOOLS = [
-  {id:"ems-photo",name:"EMS Photo",icon:"📷",category:"現場工具",desc:"批次照片日期標註、保留原檔名",version:"v1.0.0",url:BASE+"EMS-Photo/",isNew:true},
-  {id:"groundmap-pro",name:"GroundMap Pro",icon:"🗺️",category:"現場工具",desc:"地下水點位 / 地圖輔助工具",version:"",url:BASE+"GroundMap-Pro/"},
-  {id:"groundwater-sampling",name:"地下水採樣助手",icon:"💧",category:"採樣助手",desc:"井體積、洗井量、採樣深度等現場計算",version:"v3.x",url:BASE+"groundwater-sampling/"},
-  {id:"gw-lowflow",name:"微洗井助手",icon:"🚰",category:"採樣助手",desc:"低流量洗井穩定判定與現場輔助",version:"",url:BASE+"gw-lowflow-assistant/"},
-  {id:"river-sampling",name:"河川採樣助手",icon:"🌊",category:"採樣助手",desc:"河寬、水深與採樣深度計算",version:"v7.x",url:BASE+"river-sampling/"},
-  {id:"groundwater-survey",name:"地下水調查助手",icon:"🧭",category:"採樣助手",desc:"地下水調查相關現場工具",version:"",url:BASE+"groundwater-survey/",unverified:true},
-  {id:"pm10-1hr",name:"PM10 一小時助手",icon:"🌫️",category:"空氣監測",desc:"一小時 PM10 / 天氣資料產生與輸出",version:"",url:BASE+"PM10-Assistant-1HR/"},
-  {id:"pm10-pro",name:"PM10 24 小時助手",icon:"🌤️",category:"空氣監測",desc:"24 小時 PM10 與逐時氣象資料",version:"",url:BASE+"PM10-Assistant-Pro/"},
-  {id:"noise-vibration",name:"噪音 / 振動助手",icon:"🔊",category:"空氣監測",desc:"噪音、振動現場資料與表單輔助",version:"",url:BASE+"noise-vibration/"},
-  {id:"noise-hourly",name:"噪音 24 小時資料助手",icon:"📈",category:"空氣監測",desc:"逐秒風速 / 每小時統計與資料產生",version:"",url:BASE+"noise-hourly-generator/"},
-  {id:"ems-air",name:"EMS-Air",icon:"🧪",category:"儀器管理",desc:"空品車、小孔、高量採集器與儀器狀態管理",version:"",url:BASE+"EMS-Air/",isNew:true}
+const BASE="https://slow70429-tech.github.io/";
+
+const TOOLS=[
+  {id:"ems-photo",name:"EMS Photo",icon:"📷",cat:"現場工具",desc:"照片日期標註與批次處理",version:"v1.x",url:BASE+"EMS-Photo/",new:true},
+
+  {id:"groundwater",name:"地下水採樣助手",icon:"💧",cat:"採樣助手",desc:"井體積、洗井量、採樣深度等現場計算",version:"v3.x",url:BASE+"groundwater-sampling/"},
+  {id:"lowflow",name:"微洗井助手",icon:"🚰",cat:"採樣助手",desc:"低流量洗井與穩定判定",version:"",url:BASE+"gw-lowflow-assistant/"},
+  {id:"river",name:"河川採樣助手",icon:"🌊",cat:"採樣助手",desc:"河寬、水深與採樣位置輔助",version:"v7.x",url:BASE+"river-sampling/"},
+
+  {id:"pm10-1hr",name:"PM10 一小時助手",icon:"🌫️",cat:"空氣監測",desc:"一小時 PM10 與天氣資料輸出",version:"",url:BASE+"PM10-Assistant-1HR/"},
+  {id:"pm10-pro",name:"PM10 24 小時助手",icon:"🌤️",cat:"空氣監測",desc:"24 小時 PM10 與逐時氣象資料",version:"",url:BASE+"PM10-Assistant-Pro/"},
+  {id:"noise-vibration",name:"噪音 / 振動助手",icon:"🔊",cat:"噪音振動",desc:"噪音與振動現場工具",version:"",url:BASE+"noise-vibration/"},
+  {id:"noise-hourly",name:"噪音 24 小時資料助手",icon:"📈",cat:"噪音振動",desc:"逐秒資料與每小時統計",version:"",url:BASE+"noise-hourly-generator/"},
+
+  {id:"ems-air",name:"EMS-Air",icon:"🧪",cat:"儀器管理",desc:"空品車、小孔、高量採集器與儀器管理",version:"",url:BASE+"EMS-Air/",new:true}
 ];
 
-const CATEGORY_ORDER=["現場工具","採樣助手","空氣監測","儀器管理","計算工具","其他"];
-const LS_ORDER="environmentToolbox.order.v2";
-const LS_HIDDEN="environmentToolbox.hidden.v2";
-let order=loadOrder(), hidden=loadHidden(), query="", manageMode=false, dragId=null, touchState=null;
+const CATS=["現場工具","採樣助手","空氣監測","噪音振動","儀器管理"];
+const ORDER_KEY="environmentToolbox.order.v201";
+const HIDDEN_KEY="environmentToolbox.hidden.v201";
 
+let order=loadOrder();
+let hidden=loadHidden();
+let q="";
+let manageMode=false;
+let dragId=null;
+let touchDrag=null;
+
+function byId(id){return TOOLS.find(t=>t.id===id)}
 function loadOrder(){
   try{
-    const saved=JSON.parse(localStorage.getItem(LS_ORDER)||"[]");
-    const ids=DEFAULT_TOOLS.map(t=>t.id);
+    const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
+    const ids=TOOLS.map(t=>t.id);
     const valid=saved.filter(id=>ids.includes(id));
     ids.forEach(id=>{if(!valid.includes(id))valid.push(id)});
     return valid;
-  }catch(e){return DEFAULT_TOOLS.map(t=>t.id)}
+  }catch(e){return TOOLS.map(t=>t.id)}
 }
 function loadHidden(){
-  try{return new Set(JSON.parse(localStorage.getItem(LS_HIDDEN)||"[]"))}
+  try{return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]"))}
   catch(e){return new Set()}
 }
 function save(){
-  localStorage.setItem(LS_ORDER,JSON.stringify(order));
-  localStorage.setItem(LS_HIDDEN,JSON.stringify([...hidden]));
+  localStorage.setItem(ORDER_KEY,JSON.stringify(order));
+  localStorage.setItem(HIDDEN_KEY,JSON.stringify([...hidden]));
 }
-function toolById(id){return DEFAULT_TOOLS.find(t=>t.id===id)}
 function matches(t){
-  const q=query.trim().toLowerCase();
-  if(!q)return true;
-  return [t.name,t.category,t.desc,t.version].join(" ").toLowerCase().includes(q);
+  const s=q.trim().toLowerCase();
+  if(!s)return true;
+  return [t.name,t.cat,t.desc,t.version].join(" ").toLowerCase().includes(s);
 }
-function categoryIcon(cat){
-  return {"現場工具":"📷","採樣助手":"🌍","空氣監測":"🌫️","儀器管理":"🔧","計算工具":"🧮","其他":"📦"}[cat]||"📦";
+function iconFor(cat){
+  return {"現場工具":"📷","採樣助手":"🌍","空氣監測":"🌫️","噪音振動":"🔊","儀器管理":"🔧"}[cat]||"📦";
 }
+
 function renderManage(){
   const box=document.getElementById("manageList");
   box.innerHTML="";
-  order.map(toolById).filter(Boolean).forEach(t=>{
+  order.map(byId).filter(Boolean).forEach(t=>{
     const row=document.createElement("div");
     row.className="manage-row";
-    row.innerHTML=`<label><input type="checkbox" ${hidden.has(t.id)?"":"checked"} data-id="${t.id}"><span>${t.icon} ${t.name}</span></label><span class="badge">${t.category}</span>`;
+    row.innerHTML=`<label><input type="checkbox" data-id="${t.id}" ${hidden.has(t.id)?"":"checked"}><span>${t.icon} ${t.name}</span></label><span class="badge">${t.cat}</span>`;
     box.appendChild(row);
   });
-  box.querySelectorAll("input").forEach(cb=>cb.addEventListener("change",e=>{
-    const id=e.target.dataset.id;
-    if(e.target.checked)hidden.delete(id);else hidden.add(id);
-    save();render();
-  }));
+  box.querySelectorAll("input").forEach(cb=>{
+    cb.addEventListener("change",e=>{
+      const id=e.target.dataset.id;
+      e.target.checked?hidden.delete(id):hidden.add(id);
+      save();render();
+    });
+  });
 }
+
 function render(){
   const root=document.getElementById("sections");
   root.innerHTML="";
-  let shown=0;
-  const orderedTools=order.map(toolById).filter(Boolean);
-  CATEGORY_ORDER.forEach(cat=>{
-    const tools=orderedTools.filter(t=>t.category===cat && matches(t));
-    const visible=manageMode?tools:tools.filter(t=>!hidden.has(t.id));
-    if(!visible.length)return;
+  let count=0;
+  const ordered=order.map(byId).filter(Boolean);
+
+  CATS.forEach(cat=>{
+    const list=ordered.filter(t=>t.cat===cat&&matches(t)&&(manageMode||!hidden.has(t.id)));
+    if(!list.length)return;
+
     const title=document.createElement("div");
-    title.className="section-title";title.textContent=categoryIcon(cat)+" "+cat;root.appendChild(title);
-    const grid=document.createElement("div");grid.className="grid";
-    visible.forEach(t=>{
-      shown++;
-      const card=document.createElement("div");card.className="tool";card.dataset.id=t.id;card.draggable=true;
+    title.className="section-title";
+    title.textContent=iconFor(cat)+" "+cat;
+    root.appendChild(title);
+
+    const grid=document.createElement("div");
+    grid.className="grid";
+
+    list.forEach(t=>{
+      count++;
+      const card=document.createElement("div");
+      card.className="tool";
+      card.dataset.id=t.id;
+      card.draggable=true;
       card.innerHTML=`<a href="${t.url}" target="_blank" rel="noopener">
-        <div class="tool-head"><div class="tool-icon">${t.icon}</div><div class="drag-handle">⠿</div></div>
-        <div class="tool-name">${t.name}</div>
-        <div class="tool-desc">${t.desc}</div>
-        <div class="tool-meta">
+        <div class="head"><span class="icon">${t.icon}</span><span class="handle">⠿</span></div>
+        <div class="name">${t.name}</div>
+        <div class="desc">${t.desc}</div>
+        <div class="meta">
           ${t.version?`<span class="badge">${t.version}</span>`:""}
-          ${t.isNew?`<span class="badge new">NEW</span>`:""}
-          ${t.unverified?`<span class="badge warn">網址待確認</span>`:""}
-        </div></a>`;
-      wireDrag(card);wireTouchDrag(card);grid.appendChild(card);
+          ${t.new?`<span class="badge new">NEW</span>`:""}
+        </div>
+      </a>`;
+      wireMouse(card);
+      wireTouch(card);
+      grid.appendChild(card);
     });
+
     root.appendChild(grid);
   });
-  document.getElementById("empty").style.display=shown?"none":"block";
+
+  document.getElementById("empty").style.display=count?"none":"block";
   renderManage();
 }
-function moveBefore(sourceId,targetId){
-  if(!sourceId||!targetId||sourceId===targetId)return;
-  const s=order.indexOf(sourceId),t=order.indexOf(targetId);
-  if(s<0||t<0)return;
+
+function moveBefore(src,target){
+  if(!src||!target||src===target)return;
+  const s=order.indexOf(src);
+  if(s<0||order.indexOf(target)<0)return;
   order.splice(s,1);
-  order.splice(order.indexOf(targetId),0,sourceId);
+  order.splice(order.indexOf(target),0,src);
   save();render();
 }
-function wireDrag(card){
+
+function clearMarks(){
+  document.querySelectorAll(".tool").forEach(x=>x.classList.remove("dragging","drop-before"));
+}
+
+function wireMouse(card){
   card.addEventListener("dragstart",e=>{
-    dragId=card.dataset.id;card.classList.add("dragging");
-    if(e.dataTransfer){e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragId)}
+    dragId=card.dataset.id;
+    card.classList.add("dragging");
+    e.dataTransfer.effectAllowed="move";
+    e.dataTransfer.setData("text/plain",dragId);
   });
-  card.addEventListener("dragend",()=>{
-    dragId=null;document.querySelectorAll(".tool").forEach(x=>x.classList.remove("dragging","drop-before"));
-  });
+  card.addEventListener("dragend",()=>{dragId=null;clearMarks()});
   card.addEventListener("dragover",e=>{
-    e.preventDefault();if(dragId&&dragId!==card.dataset.id)card.classList.add("drop-before");
+    e.preventDefault();
+    if(dragId&&dragId!==card.dataset.id)card.classList.add("drop-before");
   });
   card.addEventListener("dragleave",()=>card.classList.remove("drop-before"));
-  card.addEventListener("drop",e=>{e.preventDefault();card.classList.remove("drop-before");moveBefore(dragId,card.dataset.id)});
+  card.addEventListener("drop",e=>{
+    e.preventDefault();
+    moveBefore(dragId,card.dataset.id);
+  });
 }
-function wireTouchDrag(card){
+
+function wireTouch(card){
   card.addEventListener("pointerdown",e=>{
     if(e.pointerType==="mouse")return;
-    const startX=e.clientX,startY=e.clientY;
+    const x=e.clientX,y=e.clientY;
     const timer=setTimeout(()=>{
-      touchState={id:card.dataset.id,pointerId:e.pointerId,card};
-      card.classList.add("dragging");showLongpress();
+      touchDrag={id:card.dataset.id,pointerId:e.pointerId,card};
+      card.classList.add("dragging");
+      showToast();
     },450);
-    card._lp={timer,startX,startY,pointerId:e.pointerId};
+    card._hold={timer,x,y};
   });
+
   card.addEventListener("pointermove",e=>{
-    const lp=card._lp;
-    if(lp&&!touchState){
-      if(Math.hypot(e.clientX-lp.startX,e.clientY-lp.startY)>10){clearTimeout(lp.timer);card._lp=null}
+    if(card._hold&&!touchDrag){
+      if(Math.hypot(e.clientX-card._hold.x,e.clientY-card._hold.y)>10){
+        clearTimeout(card._hold.timer);card._hold=null;
+      }
       return;
     }
-    if(!touchState||touchState.pointerId!==e.pointerId)return;
+    if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;
     e.preventDefault();
+    clearMarks();
+    touchDrag.card.classList.add("dragging");
     const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".tool");
-    document.querySelectorAll(".tool").forEach(x=>x.classList.remove("drop-before"));
-    if(target&&target.dataset.id!==touchState.id)target.classList.add("drop-before");
+    if(target&&target.dataset.id!==touchDrag.id)target.classList.add("drop-before");
   },{passive:false});
+
   const finish=e=>{
-    const lp=card._lp;if(lp){clearTimeout(lp.timer);card._lp=null}
-    if(!touchState||touchState.pointerId!==e.pointerId)return;
+    if(card._hold){clearTimeout(card._hold.timer);card._hold=null}
+    if(!touchDrag||touchDrag.pointerId!==e.pointerId)return;
     const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".tool");
-    const src=touchState.id;touchState.card.classList.remove("dragging");
-    document.querySelectorAll(".tool").forEach(x=>x.classList.remove("drop-before"));
-    touchState=null;if(target)moveBefore(src,target.dataset.id);
+    const src=touchDrag.id;
+    touchDrag=null;
+    clearMarks();
+    if(target)moveBefore(src,target.dataset.id);
   };
   card.addEventListener("pointerup",finish);
   card.addEventListener("pointercancel",finish);
 }
-function showLongpress(){
-  const el=document.getElementById("longpressMsg");el.style.display="block";
-  clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",1100);
+
+function showToast(){
+  const t=document.getElementById("toast");
+  t.style.display="block";
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.style.display="none",1100);
 }
-document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value;render()});
+
+document.getElementById("search").addEventListener("input",e=>{q=e.target.value;render()});
 document.getElementById("manageBtn").addEventListener("click",()=>{
-  manageMode=!manageMode;document.body.classList.toggle("manage",manageMode);
-  document.getElementById("manageBtn").textContent=manageMode?"✓ 完成管理":"⚙ 管理工具";render();
+  manageMode=!manageMode;
+  document.body.classList.toggle("manage-mode",manageMode);
+  document.getElementById("manageBtn").textContent=manageMode?"✓ 完成管理":"⚙ 管理工具";
+  render();
 });
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  if(confirm("要恢復預設排序嗎？隱藏設定不會改變。")){
-    order=DEFAULT_TOOLS.map(t=>t.id);save();render();
+  if(confirm("恢復預設排序？隱藏設定會保留。")){
+    order=TOOLS.map(t=>t.id);
+    save();render();
   }
 });
+
 render();
 </script>
 </body>
